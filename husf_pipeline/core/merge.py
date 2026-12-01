@@ -125,6 +125,10 @@ def build_month(prev_json, label, parsers_out, manual):
     _au = parsers_out.get('controles_alcool_uti') or {}
     _ab_ml = (_au.get('utiAB') or {}).get(label)
     app('utiAB.hm', round(_ab_ml/ab_pd, 1) if _ab_ml and ab_pd else None)
+    # Sabonete líquido: mesma célula 'Dados UTI' (após 'Sabonete'), mesmo pac-dia
+    _sab = _au.get('sabonete') or {}
+    _ab_sab = (_sab.get('utiAB') or {}).get(label)
+    app('utiAB.sab', round(_ab_sab/ab_pd, 1) if _ab_sab and ab_pd else None)
     app('utiAB.dddPip',   ddd('pip','utiab'))
     app('utiAB.dddCarba', ddd('cbp','utiab'))
     app('utiAB.dddGlico', ddd('gpp','utiab'))
@@ -143,6 +147,8 @@ def build_month(prev_json, label, parsers_out, manual):
         app(f'utic.{f}', uc.get(f))
     _uc_ml = (_au.get('utic') or {}).get(label)
     app('utic.hm', round(_uc_ml/uc_pd, 1) if _uc_ml and uc_pd else None)
+    _uc_sab = (_sab.get('utic') or {}).get(label)
+    app('utic.sab', round(_uc_sab/uc_pd, 1) if _uc_sab and uc_pd else None)
     app('utic.dddPip',   ddd('pip','utic'))
     app('utic.dddCarba', ddd('cbp','utic'))
     app('utic.dddGlico', ddd('gpp','utic'))
