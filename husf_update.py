@@ -297,7 +297,7 @@ def card_vpn(patogeno, nome, vpn, prev_nac, prev_reg):
         ic, tx = "fas fa-check-circle", "LIBERAR ISOLAMENTO COM ANTÍGENO NEGATIVO"
     elif vpn >= LIMIAR_CAUTELA:
         cc, vc, oc = "cautela", "vpn-amarelo", "ori-amarelo"
-        ic, tx = "fas fa-exclamation-triangle", "CAUTELA — AVALIAR CLINICAMENTE"
+        ic, tx = "fas fa-exclamation-triangle", "LIBERAR SOMENTE COM AVAL DA INFECTOLOGIA"
     else:
         cc, vc, oc = "rtpcr", "vpn-vermelho", "ori-vermelho"
         ic, tx = "fas fa-times-circle", "RT-PCR RECOMENDADO"
@@ -447,7 +447,7 @@ def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp):
   </div>
   <div class="criterio-row">
     <div class="dot" style="background:#ffc107"></div>
-    <span><strong>90–95%</strong> &rarr; Cautela — avaliar clinicamente</span>
+    <span><strong>90–95%</strong> &rarr; Liberar somente com aval da Infectologia</span>
   </div>
   <div class="criterio-row">
     <div class="dot" style="background:#dc3545"></div>
