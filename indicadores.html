@@ -1589,6 +1589,72 @@ function SuraSection(props){
   );
 }
 
+// ── SemFichaSection ───────────────────────────────────────────────────────────
+// Dispensação de ATB sem ficha (SURA × relatório de consumo da farmácia no
+// Tasy), por mês de início do tratamento. Casos = inícios de ATB que exige
+// ficha; doses = dispensações registradas (linhas do relatório, não mg).
+// Numerador = achados − descartados pelo SCIH. Série desde nov/26.
+function SemFichaSection(props){
+  var sd=props.D.semFicha;
+  if(!sd||!sd.s||!sd.s.length) return null;
+  var pts=sd.s, last=pts[pts.length-1];
+  function pct(n,d){return d>0?Math.round(n/d*1000)/10:null;}
+  var pc=pct(last.casos_sem,last.casos), pdz=pct(last.doses_sem,last.doses);
+  var trend=pts.map(function(pt){return {p:pt.p,v:pct(pt.casos_sem,pt.casos),d:pct(pt.doses_sem,pt.doses)};});
+  var cBase={background:WHITE,border:'1px solid '+BRDR,borderRadius:8,padding:16,boxShadow:'0 1px 3px rgba(0,0,0,.06)',marginTop:12};
+  var mono="'IBM Plex Mono',monospace";
+  function Big(v,lbl,sub){
+    return h('div',{style:{background:'#f4f5f7',borderRadius:6,padding:'10px 10px 8px',textAlign:'center'}},
+      h('div',{style:{fontFamily:mono,fontSize:30,fontWeight:700,lineHeight:1,color:v!=null&&v>0?RED:SLATE}},v!=null?v+'%':'—'),
+      h('div',{style:{fontFamily:mono,fontSize:9,color:MUTED,marginTop:3}},sub),
+      h('div',{style:{fontSize:7,color:MUTED,marginTop:3}},lbl));
+  }
+  function Bar(v){
+    return h('div',{style:{width:60,height:5,background:'#eaedf0',borderRadius:3,overflow:'hidden',display:'inline-block',verticalAlign:'middle',marginRight:6}},
+      h('div',{style:{width:Math.min(100,v||0)+'%',height:5,background:RED,borderRadius:3}}));
+  }
+  var maxV=Math.max.apply(null,trend.map(function(t){return t.v||0;}).concat([10]));
+  var th={fontSize:7,color:MUTED,textAlign:'left',padding:'4px 6px',borderBottom:'1px solid '+BRDR,fontWeight:600,textTransform:'uppercase',letterSpacing:.4};
+  var td={fontSize:8,color:SLATE,padding:'4px 6px',borderBottom:'1px solid #f0f1f3',fontFamily:mono};
+  return h('div',{style:cBase},
+    h('div',{style:{fontSize:8,fontWeight:600,letterSpacing:.5,textTransform:'uppercase',color:MUTED,marginBottom:2}},
+      'Dispensação de ATB sem ficha'),
+    h('div',{style:{fontSize:8,color:MUTED,marginBottom:10}},
+      'Início de tratamento com ATB que exige ficha, dispensado pela farmácia sem ficha em até 24 h · '+last.p),
+    last.completo===false?h('div',{style:{fontSize:7,color:AMBER,marginBottom:8}},'⚠ base da farmácia não cobre o mês inteiro'):null,
+    h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr 2fr',gap:12,alignItems:'start'}},
+      Big(pc,'dos inícios de tratamento',last.casos_sem+' de '+last.casos+' casos'),
+      Big(pdz,'das dispensações',last.doses_sem+' de '+last.doses+' doses'),
+      h('div',null,
+        h(SH,{t:'Tendência — % casos sem ficha'}),
+        h('div',{style:{display:'flex',alignItems:'flex-end',gap:4,height:72}},
+          trend.map(function(t,i){
+            if(t.v==null) return null;
+            var isLast=i===trend.length-1;
+            return h('div',{key:i,style:{flex:1,display:'flex',flexDirection:'column',alignItems:'center'}},
+              h('div',{style:{width:'100%',height:Math.max(3,Math.round(t.v/maxV*48)),background:RED,opacity:isLast?1:.45,borderRadius:'2px 2px 0 0'}}),
+              h('div',{style:{fontSize:7,color:MUTED,fontFamily:mono,marginTop:2}},t.p.split('/')[0]),
+              h('div',{style:{fontSize:7,color:MUTED}},t.v+'%'));
+          })))),
+    h(SH,{t:'Por antimicrobiano — '+last.p}),
+    h('table',{style:{width:'100%',borderCollapse:'collapse'}},
+      h('thead',null,h('tr',null,
+        h('th',{style:th},'ATB'),h('th',{style:th},'Casos sem ficha'),h('th',{style:th},'Doses sem ficha'))),
+      h('tbody',null,(last.por_atb||[]).filter(function(r){return r.casos>0;}).map(function(r){
+        var vc=pct(r.casos_sem,r.casos), vd=pct(r.doses_sem,r.doses);
+        return h('tr',{key:r.atb},
+          h('td',{style:Object.assign({},td,{fontFamily:'inherit',fontWeight:600})},r.atb),
+          h('td',{style:td},Bar(vc),r.casos_sem+'/'+r.casos+(vc!=null?' ('+vc+'%)':'')),
+          h('td',{style:td},Bar(vd),r.doses_sem+'/'+r.doses+(vd!=null?' ('+vd+'%)':'')));
+      }))),
+    h('div',{style:{fontSize:7,color:MUTED,background:'#f4f5f7',borderRadius:4,padding:'6px 8px',marginTop:10,lineHeight:1.5}},
+      '📌 Cruzamento do consumo registrado no Tasy com as fichas do SURA. Sem ficha = nenhuma ficha do ATB enviada até 24 h após a 1ª dispensação; ',
+      'casos descartados na conferência do SCIH não entram',
+      last.pend?(' · '+last.pend+' caso(s) ainda não conferido(s)'):'',
+      '. Dose = dispensação registrada (não mg).')
+  );
+}
+
 var NAV_DEFAULT=[
   {id:'overview',l:'Visão Geral',g:'Institucional',ic:'◈'},
   {id:'mdrInst',l:'Multirresistentes',g:'Institucional',ic:'⬡'},
@@ -2082,7 +2148,7 @@ function App(){
       case 'epm':              return h(ClinicaSection,{D:D,which:'epm'});
       case 'diarreia':         return h(DiarreiaSection,{D:D});
       case 'isc':              return h(IscSection,{D:D});
-      case 'sura':             return h(SuraSection,{D:D});
+      case 'sura':             return h('div',null,h(SuraSection,{D:D}),h(SemFichaSection,{D:D}));
       case 'isolamentos':      return h(IsolamentosSection,{D:D});
       default: return null;
     }

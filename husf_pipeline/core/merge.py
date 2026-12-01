@@ -287,6 +287,18 @@ def build_month(prev_json, label, parsers_out, manual):
         serie.append(pt)
         d['sura']['s'] = serie
 
+    # ── Dispensação de ATB sem ficha (SURA · farmácia) ────────────────────
+    # {casos, casos_sem, pend, doses, doses_sem, completo, por_atb:[...]} por mês
+    sf = man('semFicha')
+    if sf and isinstance(sf, dict):
+        if not isinstance(d.get('semFicha'), dict):
+            d['semFicha'] = {}
+        serie = _demote(deepcopy(d['semFicha'].get('s', [])))
+        serie = [pt for pt in serie if pt.get('p') != label]
+        pt = deepcopy(sf); pt['p'] = label; pt['c'] = 1
+        serie.append(pt)
+        d['semFicha']['s'] = serie
+
     # ── Isolamentos / Precauções de Contato ───────────────────────────────────
     # isol: {confirmados_total, confirmados_pc, novos_total, novos_pc}
     #   cada um: {ward: {n, pct}}
