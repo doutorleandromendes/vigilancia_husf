@@ -53,6 +53,7 @@ def print_report(label, parsers_out, manual, warnings=None):
         ('clinicaCirurgica',   'Enfermaria CC (contagens)'),
         ('epm',                'Enfermaria EPM (contagens)'),
         ('sura',               'SURA'),
+        ('semFicha',           'ATB dispensado sem ficha'),
         ('abio',               'Antibiograma'),
     ]
     pending = []

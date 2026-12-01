@@ -27,6 +27,12 @@ VIGIADOS_CENSO = [norm(s) for s in (
     'Enfermaria Particular Mista', 'UTI Adulto A SUS', 'UTI Adulto B SUS',
     'UTI Adulto C', 'UTI Infantil', 'UTI Neonatal')]
 
+# Dispensação de ATB sem ficha (SURA, relatório da farmácia no Tasy): a base
+# da farmácia começa em 02/10/2026 — série a partir de nov/26 (out/26 sairia
+# com o começo do mês sem dado). O SURA só guarda 60 dias dessa base: rodar a
+# competência em até ~4 semanas depois do fim do mês.
+SEMFICHA_INICIO = (2026, 11)
+
 # Setores do SURA excluídos do numerador da Taxa IH Global.
 SURA_EXCLUI_TAXA = {'Hemodiálise', 'PS'}
 
@@ -68,6 +74,17 @@ def build(out, ano, mes_idx, prev_json=None, sura_json=None):
     if ad:
         auto['sura'] = {k: ad.get(k, 0) for k in
                         ('sol', 'neg', 'mantido', 'semAtb', 'troca', 'alta', 'obito')}
+
+    # Dispensação de ATB sem ficha — bloco 'semFicha' do endpoint (por mês de
+    # início do tratamento). Numerador = achados − descartados pelo SCIH;
+    # dose = dispensação registrada (linha do relatório), não dose em mg.
+    sf = next((r for r in (sura_json.get('semFicha') or []) if int(r['mes']) == m), None)
+    if sf and (ano, m) >= SEMFICHA_INICIO:
+        auto['semFicha'] = {k: sf.get(k) for k in
+                            ('casos', 'casos_sem', 'pend', 'doses', 'doses_sem', 'completo')}
+        auto['semFicha']['por_atb'] = [
+            {k: r.get(k) for k in ('atb', 'casos', 'casos_sem', 'doses', 'doses_sem')}
+            for r in (sf.get('por_atb') or [])]
 
     # Status epidemiológico SIMPLES (canal + tendência) — global + enfermarias
     if prev_json is not None:
