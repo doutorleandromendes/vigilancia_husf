@@ -394,11 +394,13 @@ def seed_alcool_historico():
 
 
 
-def seed_alcool_uti():
+def seed_alcool_uti(serie='hm'):
     """
-    Recalcula HM álcool das UTIs (A/B e C) a partir das bags do SHL
+    Recalcula o consumo das UTIs (A/B e C) a partir dos frascos/bags do SHL
     (Planilha de Controles 'Dados UTI'), corrigindo o histórico.
-    Fonte de pac-dia: CVE Plan2 (parser cve_mestre).
+      serie='hm'  → álcool (utiAB.hm, utic.hm)
+      serie='sab' → sabonete líquido (utiAB.sab, utic.sab)
+    Fonte de pac-dia: CVE Plan2 (parser cve_mestre) — a mesma nas duas séries.
     """
     prev_json, prev_path = _load_prev_json()
     from husf_pipeline.parsers.alcool_uti import parse_alcool_uti
@@ -419,6 +421,8 @@ def seed_alcool_uti():
     fixes = {'utiAB': {}, 'utic': {}}
     for ano, path in sorted(files.items()):
         bags = parse_alcool_uti(str(path), ano)
+        if serie == 'sab':
+            bags = bags.get('sabonete') or {'utiAB': {}, 'utic': {}}
         for mi in range(12):
             label = f"{ABBR[mi]}/{str(ano)[-2:]}"
             if cur_label and _label_key(label) > _label_key(cur_label):
@@ -444,7 +448,7 @@ def seed_alcool_uti():
         m,y = p.split('/'); return (2000+int(y), MO[m])
 
     for unit in ('utiAB','utic'):
-        series = d.setdefault(unit, {}).setdefault('hm', [])
+        series = d.setdefault(unit, {}).setdefault(serie, [])
         by_label = {pt['p']: pt for pt in series}
         for label, v in fixes[unit].items():
             if label in by_label:
@@ -452,10 +456,10 @@ def seed_alcool_uti():
             else:
                 series.append({'p': label, 'v': v})
         series.sort(key=lk)
-        print(f"  {unit}.hm corrigido: {[(p['p'],p['v']) for p in series if '/' in p['p']]}")
+        print(f"  {unit}.{serie} corrigido: {[(p['p'],p['v']) for p in series if '/' in p['p']]}")
 
     _save_json(d, prev_path)
-    print("  HM álcool UTIs recalculado das bags do SHL.")
+    print(f"  {'Sabonete' if serie == 'sab' else 'HM álcool'} UTIs recalculado das bags do SHL.")
 
 
 def seed_isolamentos():
@@ -527,6 +531,8 @@ def main():
                    help='Semeia a série do checklist de ISC desde a competência (ex.: jul/26)')
     g.add_argument('--seed-alcool-uti', action='store_true',
                    help='Recalcula HM álcool UTIs das bags do SHL (uma vez)')
+    g.add_argument('--seed-sabonete-uti', action='store_true',
+                   help='Semeia o consumo de sabonete líquido das UTIs (frascos do SHL, uma vez)')
     p.add_argument('--dry-run',  action='store_true',
                    help='Processa mas nao grava JSON nem roda R')
     p.add_argument('--skip-r',   action='store_true',
@@ -546,6 +552,8 @@ def main():
         seed_isolamentos()
     elif args.seed_alcool_uti:
         seed_alcool_uti()
+    elif args.seed_sabonete_uti:
+        seed_alcool_uti('sab')
     elif args.seed_isc_processo:
         seed_isc_processo(args.seed_isc_processo)
     else:

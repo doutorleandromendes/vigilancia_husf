@@ -9,6 +9,10 @@ Formato (texto livre, col 1): 'UTI A e B: 29 + 12 UTI C: 23 + 13 Sabonete ...'
 Pac-dia por UTI vem do CVE Plan2 (não da Planilha de Controles).
 
 HM (ml/pac-dia) = (bags × 500) / pac-dia
+
+Sabonete líquido (mesma célula, após 'Sabonete'): 'Sabonete UTI A e B: 38 C: 20'
+  → frascos de 500 ml por UTI; consumo (ml/pac-dia) = frascos × 500 / pac-dia,
+    com o MESMO pac-dia do álcool. Sai em out['sabonete'] = {'utiAB': {...}, 'utic': {...}}.
 """
 import re
 from openpyxl import load_workbook
@@ -32,6 +36,19 @@ def _bags(txt, label):
     nums = re.findall(r'\d+', m.group(1))
     return sum(int(n) for n in nums) if nums else None
 
+_SAB_AB = re.compile(r'A\s*e\s*B\s*:?\s*(\d+(?:\s*\+\s*\d+)*)', re.IGNORECASE)
+_SAB_C  = re.compile(r'\bC\s*:?\s*(\d+(?:\s*\+\s*\d+)*)', re.IGNORECASE)
+
+def _sabonete(txt):
+    """(frascos A/B, frascos C) do trecho após 'Sabonete'; None quando vazio."""
+    partes = re.split(r'sabonete', str(txt or ''), maxsplit=1, flags=re.IGNORECASE)
+    if len(partes) < 2: return None, None
+    sab = partes[1]
+    def soma(rx):
+        m = rx.search(sab)
+        return sum(int(n) for n in re.findall(r'\d+', m.group(1))) if m else None
+    return soma(_SAB_AB), soma(_SAB_C)
+
 def parse_alcool_uti(controles_path, ano):
     """
     Retorna {'utiAB': {mes_label: bags_ml}, 'utic': {mes_label: bags_ml}}
@@ -40,7 +57,7 @@ def parse_alcool_uti(controles_path, ano):
     wb = load_workbook(controles_path, read_only=True, data_only=True)
     ws = wb['Dados UTI']
     rows = list(ws.iter_rows(values_only=True))
-    out = {'utiAB': {}, 'utic': {}}
+    out = {'utiAB': {}, 'utic': {}, 'sabonete': {'utiAB': {}, 'utic': {}}}
     for mi in range(12):
         # localiza a linha do mês
         ri = None
@@ -55,6 +72,9 @@ def parse_alcool_uti(controles_path, ano):
         label = f"{ABBR[mi]}/{str(ano)[-2:]}"
         if ab: out['utiAB'][label] = ab * BAG_ML
         if c:  out['utic'][label]  = c * BAG_ML
+        sab_ab, sab_c = _sabonete(txt)
+        if sab_ab: out['sabonete']['utiAB'][label] = sab_ab * BAG_ML
+        if sab_c:  out['sabonete']['utic'][label]  = sab_c * BAG_ML
     return out
 
 if __name__ == '__main__':
