@@ -1,309 +1,309 @@
 {
-  "gerado": "2026-11-10",
+  "gerado": "2026-12-11",
   "utiAB": {
     "ref_inicio": "jan/22",
-    "ref_fim": "set/26",
-    "n_ref": 57,
+    "ref_fim": "out/26",
+    "n_ref": 58,
     "pav": {
-      "p10": 7.42,
+      "p10": 7.51,
       "p25": 11.11,
-      "p50": 13.61,
-      "p75": 18.73,
-      "p90": 24.56,
-      "mk_tau": -0.058,
-      "mk_p": 0.4104,
+      "p50": 13.65,
+      "p75": 19.17,
+      "p90": 24.5,
+      "mk_tau": -0.052,
+      "mk_p": 0.4557,
       "mk_dir": -1,
-      "sen": -0.024,
+      "sen": -0.022,
       "meses": {
         "jan/19": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0065
+          "p_poi": 0.0071
         },
         "fev/19": {
           "zona": "alerta",
           "pct": 88,
-          "p_poi": 0.0341
+          "p_poi": 0.0364
         },
         "mar/19": {
           "zona": "alerta",
           "pct": 88,
-          "p_poi": 0.0341
+          "p_poi": 0.0364
         },
         "abr/19": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0035
+          "p_poi": 0.0038
         },
         "mai/19": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0035
+          "p_poi": 0.0038
         },
         "jun/19": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.5409
+          "pct": 57,
+          "p_poi": 0.5519
         },
         "jul/19": {
           "zona": "endemica",
-          "pct": 74,
-          "p_poi": 0.2566
+          "pct": 72,
+          "p_poi": 0.2659
         },
         "ago/19": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0117
+          "p_poi": 0.0127
         },
         "set/19": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.055
+          "p_poi": 0.0584
         },
         "out/19": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.0035
+          "p_poi": 0.0038
         },
         "nov/19": {
           "zona": "epidemica",
-          "pct": 96,
+          "pct": 97,
           "p_poi": 0.0002
         },
         "dez/19": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0065
+          "p_poi": 0.0071
         },
         "jan/20": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.4385
+          "pct": 60,
+          "p_poi": 0.4496
         },
         "fev/20": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.5409
+          "pct": 55,
+          "p_poi": 0.5519
         },
         "mar/20": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.5409
+          "pct": 57,
+          "p_poi": 0.5519
         },
         "abr/20": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.9973
+          "p_poi": 0.9975
         },
         "mai/20": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.9973
+          "p_poi": 0.9975
         },
         "jun/20": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.9827
+          "p_poi": 0.9837
         },
         "jul/20": {
           "zona": "endemica",
-          "pct": 60,
-          "p_poi": 0.5409
+          "pct": 59,
+          "p_poi": 0.5519
         },
         "ago/20": {
           "zona": "endemica",
           "pct": 47,
-          "p_poi": 0.7377
+          "p_poi": 0.7464
         },
         "set/20": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.9927
+          "p_poi": 0.9932
         },
         "out/20": {
           "zona": "abaixo",
-          "pct": 4,
+          "pct": 3,
           "p_poi": 1
         },
         "nov/20": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.9973
+          "p_poi": 0.9975
         },
         "dez/20": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.9638
+          "p_poi": 0.9658
         },
         "jan/21": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.9638
+          "p_poi": 0.9658
         },
         "fev/21": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.6429
+          "pct": 48,
+          "p_poi": 0.6531
         },
         "mar/21": {
           "zona": "endemica",
-          "pct": 60,
-          "p_poi": 0.5409
+          "pct": 59,
+          "p_poi": 0.5519
         },
         "abr/21": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.8846
+          "pct": 24,
+          "p_poi": 0.8897
         },
         "mai/21": {
           "zona": "baixa",
-          "pct": 11,
-          "p_poi": 0.9827
+          "pct": 10,
+          "p_poi": 0.9837
         },
         "jun/21": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.5409
+          "pct": 57,
+          "p_poi": 0.5519
         },
         "jul/21": {
           "zona": "baixa",
           "pct": 19,
-          "p_poi": 0.9322
+          "p_poi": 0.9355
         },
         "ago/21": {
           "zona": "alerta",
-          "pct": 79,
-          "p_poi": 0.1851
+          "pct": 78,
+          "p_poi": 0.1929
         },
         "set/21": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.9827
+          "p_poi": 0.9837
         },
         "out/21": {
           "zona": "alerta",
-          "pct": 79,
-          "p_poi": 0.1284
+          "pct": 78,
+          "p_poi": 0.1346
         },
         "nov/21": {
           "zona": "baixa",
           "pct": 21,
-          "p_poi": 0.9322
+          "p_poi": 0.9355
         },
         "dez/21": {
           "zona": "endemica",
           "pct": 47,
-          "p_poi": 0.7377
+          "p_poi": 0.7464
         },
         "jan/22": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.8846
+          "pct": 31,
+          "p_poi": 0.8897
         },
         "fev/22": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.8846
+          "p_poi": 0.8897
         },
         "mar/22": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.342
+          "pct": 67,
+          "p_poi": 0.3525
         },
         "abr/22": {
           "zona": "alerta",
-          "pct": 79,
-          "p_poi": 0.1851
+          "pct": 78,
+          "p_poi": 0.1929
         },
         "mai/22": {
           "zona": "alerta",
-          "pct": 84,
-          "p_poi": 0.0857
+          "pct": 83,
+          "p_poi": 0.0904
         },
         "jun/22": {
           "zona": "abaixo",
-          "pct": 11,
-          "p_poi": 0.9927
+          "pct": 10,
+          "p_poi": 0.9932
         },
         "jul/22": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.8195
+          "pct": 38,
+          "p_poi": 0.8264
         },
         "ago/22": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.4385
+          "pct": 62,
+          "p_poi": 0.4496
         },
         "set/22": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0117
+          "p_poi": 0.0127
         },
         "out/22": {
           "zona": "endemica",
           "pct": 28,
-          "p_poi": 0.8846
+          "p_poi": 0.8897
         },
         "nov/22": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.8195
+          "pct": 36,
+          "p_poi": 0.8264
         },
         "dez/22": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.6429
+          "pct": 53,
+          "p_poi": 0.6531
         },
         "jan/23": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.8195
+          "pct": 34,
+          "p_poi": 0.8264
         },
         "fev/23": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.6429
+          "pct": 55,
+          "p_poi": 0.6531
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.342
+          "pct": 69,
+          "p_poi": 0.3525
         },
         "abr/23": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.7377
+          "pct": 48,
+          "p_poi": 0.7464
         },
         "mai/23": {
           "zona": "endemica",
-          "pct": 53,
-          "p_poi": 0.6429
+          "pct": 52,
+          "p_poi": 0.6531
         },
         "jun/23": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.5409
+          "pct": 60,
+          "p_poi": 0.5519
         },
         "jul/23": {
-          "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.1851
+          "zona": "endemica",
+          "pct": 74,
+          "p_poi": 0.1929
         },
         "ago/23": {
           "zona": "endemica",
-          "pct": 60,
-          "p_poi": 0.5409
+          "pct": 59,
+          "p_poi": 0.5519
         },
         "set/23": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.8846
+          "pct": 24,
+          "p_poi": 0.8897
         },
         "out/23": {
           "zona": "epidemica",
           "pct": 95,
-          "p_poi": 0.0018
+          "p_poi": 0.002
         },
         "nov/23": {
           "zona": "abaixo",
@@ -317,13 +317,13 @@
         },
         "jan/24": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8846
+          "pct": 22,
+          "p_poi": 0.8897
         },
         "fev/24": {
           "zona": "endemica",
           "pct": 28,
-          "p_poi": 0.8846
+          "p_poi": 0.8897
         },
         "mar/24": {
           "zona": "abaixo",
@@ -333,42 +333,42 @@
         "abr/24": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.0035
+          "p_poi": 0.0038
         },
         "mai/24": {
           "zona": "endemica",
-          "pct": 42,
-          "p_poi": 0.7377
+          "pct": 41,
+          "p_poi": 0.7464
         },
         "jun/24": {
           "zona": "alerta",
-          "pct": 89,
-          "p_poi": 0.0203
+          "pct": 90,
+          "p_poi": 0.0219
         },
         "jul/24": {
           "zona": "endemica",
-          "pct": 72,
-          "p_poi": 0.2566
+          "pct": 71,
+          "p_poi": 0.2659
         },
         "ago/24": {
           "zona": "endemica",
-          "pct": 51,
-          "p_poi": 0.6429
+          "pct": 50,
+          "p_poi": 0.6531
         },
         "set/24": {
           "zona": "endemica",
           "pct": 47,
-          "p_poi": 0.7377
+          "p_poi": 0.7464
         },
         "out/24": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.5409
+          "pct": 57,
+          "p_poi": 0.5519
         },
         "nov/24": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.8846
+          "pct": 29,
+          "p_poi": 0.8897
         },
         "dez/24": {
           "zona": "abaixo",
@@ -378,27 +378,27 @@
         "jan/25": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.9322
+          "p_poi": 0.9355
         },
         "fev/25": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.1851
+          "pct": 76,
+          "p_poi": 0.1929
         },
         "mar/25": {
           "zona": "baixa",
           "pct": 19,
-          "p_poi": 0.9322
+          "p_poi": 0.9355
         },
         "abr/25": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.9638
+          "p_poi": 0.9658
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 67,
-          "p_poi": 0.342
+          "pct": 66,
+          "p_poi": 0.3525
         },
         "jun/25": {
           "zona": "abaixo",
@@ -407,18 +407,18 @@
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 65,
-          "p_poi": 0.4385
+          "pct": 64,
+          "p_poi": 0.4496
         },
         "ago/25": {
           "zona": "alerta",
           "pct": 88,
-          "p_poi": 0.055
+          "p_poi": 0.0584
         },
         "set/25": {
           "zona": "alerta",
-          "pct": 86,
-          "p_poi": 0.0857
+          "pct": 84,
+          "p_poi": 0.0904
         },
         "out/25": {
           "zona": "epidemica",
@@ -428,90 +428,95 @@
         "nov/25": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.9827
+          "p_poi": 0.9837
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 74,
-          "p_poi": 0.2566
+          "pct": 72,
+          "p_poi": 0.2659
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.7377
+          "pct": 45,
+          "p_poi": 0.7464
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.7377
+          "pct": 45,
+          "p_poi": 0.7464
         },
         "mar/26": {
           "zona": "baixa",
-          "pct": 18,
-          "p_poi": 0.9322
+          "pct": 17,
+          "p_poi": 0.9355
         },
         "abr/26": {
           "zona": "endemica",
           "pct": 40,
-          "p_poi": 0.7377
+          "p_poi": 0.7464
         },
         "mai/26": {
           "zona": "baixa",
           "pct": 21,
-          "p_poi": 0.9322
+          "p_poi": 0.9355
         },
         "jun/26": {
           "zona": "abaixo",
-          "pct": 4,
+          "pct": 3,
           "p_poi": 1
         },
         "jul/26": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.0857
+          "pct": 79,
+          "p_poi": 0.0904
         },
         "ago/26": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.0009
+          "pct": 97,
+          "p_poi": 0.001
         },
         "set/26": {
           "zona": "alerta",
-          "pct": 82,
-          "p_poi": 0.0857
+          "pct": 81,
+          "p_poi": 0.0904
         },
         "out/26": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.0857
+          "p_poi": 0.0904
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 60,
+          "p_poi": 0.4496
         }
       }
     },
     "ipcs": {
-      "p10": 4.54,
-      "p25": 7.38,
-      "p50": 10.15,
-      "p75": 13.05,
-      "p90": 15.69,
-      "mk_tau": 0.167,
-      "mk_p": 0.0171,
+      "p10": 4.55,
+      "p25": 7.42,
+      "p50": 10.07,
+      "p75": 13,
+      "p90": 15.65,
+      "mk_tau": 0.184,
+      "mk_p": 0.0084,
       "mk_dir": 1,
-      "sen": 0.039,
+      "sen": 0.045,
       "meses": {
         "jan/19": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.1486
+          "p_poi": 0.1472
         },
         "fev/19": {
           "zona": "endemica",
           "pct": 53,
-          "p_poi": 0.5637
+          "p_poi": 0.5615
         },
         "mar/19": {
           "zona": "baixa",
           "pct": 19,
-          "p_poi": 0.8805
+          "p_poi": 0.8794
         },
         "abr/19": {
           "zona": "abaixo",
@@ -530,18 +535,18 @@
         },
         "jul/19": {
           "zona": "endemica",
-          "pct": 44,
-          "p_poi": 0.6865
+          "pct": 43,
+          "p_poi": 0.6845
         },
         "ago/19": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.9739
+          "p_poi": 0.9736
         },
         "set/19": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.7951
+          "pct": 34,
+          "p_poi": 0.7936
         },
         "out/19": {
           "zona": "abaixo",
@@ -550,18 +555,18 @@
         },
         "nov/19": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3233
+          "pct": 64,
+          "p_poi": 0.3212
         },
         "dez/19": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.4388
+          "pct": 59,
+          "p_poi": 0.4365
         },
         "jan/20": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0166
+          "p_poi": 0.0164
         },
         "fev/20": {
           "zona": "abaixo",
@@ -570,28 +575,28 @@
         },
         "mar/20": {
           "zona": "abaixo",
-          "pct": 4,
+          "pct": 3,
           "p_poi": 0.9976
         },
         "abr/20": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.9739
+          "p_poi": 0.9736
         },
         "mai/20": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.7951
+          "pct": 29,
+          "p_poi": 0.7936
         },
         "jun/20": {
           "zona": "endemica",
-          "pct": 47,
-          "p_poi": 0.5637
+          "pct": 48,
+          "p_poi": 0.5615
         },
         "jul/20": {
           "zona": "baixa",
           "pct": 21,
-          "p_poi": 0.8805
+          "p_poi": 0.8794
         },
         "ago/20": {
           "zona": "abaixo",
@@ -611,27 +616,27 @@
         "nov/20": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.9739
+          "p_poi": 0.9736
         },
         "dez/20": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.7951
+          "pct": 29,
+          "p_poi": 0.7936
         },
         "jan/21": {
           "zona": "baixa",
           "pct": 21,
-          "p_poi": 0.8805
+          "p_poi": 0.8794
         },
         "fev/21": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5637
+          "pct": 55,
+          "p_poi": 0.5615
         },
         "mar/21": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.7951
+          "p_poi": 0.7936
         },
         "abr/21": {
           "zona": "abaixo",
@@ -645,13 +650,13 @@
         },
         "jun/21": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.7951
+          "pct": 34,
+          "p_poi": 0.7936
         },
         "jul/21": {
           "zona": "endemica",
           "pct": 28,
-          "p_poi": 0.7951
+          "p_poi": 0.7936
         },
         "ago/21": {
           "zona": "abaixo",
@@ -660,8 +665,8 @@
         },
         "set/21": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3233
+          "pct": 64,
+          "p_poi": 0.3212
         },
         "out/21": {
           "zona": "abaixo",
@@ -670,68 +675,68 @@
         },
         "nov/21": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5637
+          "pct": 55,
+          "p_poi": 0.5615
         },
         "dez/21": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.0085
+          "pct": 97,
+          "p_poi": 0.0084
         },
         "jan/22": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0042
+          "p_poi": 0.0041
         },
         "fev/22": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.3233
+          "pct": 69,
+          "p_poi": 0.3212
         },
         "mar/22": {
           "zona": "endemica",
           "pct": 72,
-          "p_poi": 0.2253
+          "p_poi": 0.2235
         },
         "abr/22": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.7951
+          "p_poi": 0.7936
         },
         "mai/22": {
           "zona": "endemica",
-          "pct": 51,
-          "p_poi": 0.5637
+          "pct": 52,
+          "p_poi": 0.5615
         },
         "jun/22": {
           "zona": "epidemica",
           "pct": 95,
-          "p_poi": 0.0166
+          "p_poi": 0.0164
         },
         "jul/22": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0042
+          "p_poi": 0.0041
         },
         "ago/22": {
           "zona": "endemica",
-          "pct": 65,
-          "p_poi": 0.3233
+          "pct": 66,
+          "p_poi": 0.3212
         },
         "set/22": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.7951
+          "pct": 31,
+          "p_poi": 0.7936
         },
         "out/22": {
           "zona": "alerta",
           "pct": 88,
-          "p_poi": 0.1486
+          "p_poi": 0.1472
         },
         "nov/22": {
           "zona": "alerta",
           "pct": 79,
-          "p_poi": 0.2253
+          "p_poi": 0.2235
         },
         "dez/22": {
           "zona": "abaixo",
@@ -740,138 +745,138 @@
         },
         "jan/23": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.2253
+          "pct": 71,
+          "p_poi": 0.2235
         },
         "fev/23": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.7951
+          "pct": 29,
+          "p_poi": 0.7936
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.5637
+          "pct": 50,
+          "p_poi": 0.5615
         },
         "abr/23": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.1486
+          "p_poi": 0.1472
         },
         "mai/23": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.3233
+          "p_poi": 0.3212
         },
         "jun/23": {
           "zona": "endemica",
           "pct": 53,
-          "p_poi": 0.5637
+          "p_poi": 0.5615
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5637
+          "pct": 55,
+          "p_poi": 0.5615
         },
         "ago/23": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.4388
+          "pct": 64,
+          "p_poi": 0.4365
         },
         "set/23": {
           "zona": "abaixo",
-          "pct": 11,
-          "p_poi": 0.9909
+          "pct": 10,
+          "p_poi": 0.9908
         },
         "out/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8805
+          "pct": 22,
+          "p_poi": 0.8794
         },
         "nov/23": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.6865
+          "pct": 45,
+          "p_poi": 0.6845
         },
         "dez/23": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.6865
+          "pct": 36,
+          "p_poi": 0.6845
         },
         "jan/24": {
           "zona": "abaixo",
-          "pct": 4,
+          "pct": 3,
           "p_poi": 0.9976
         },
         "fev/24": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.9909
+          "p_poi": 0.9908
         },
         "mar/24": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0551
+          "p_poi": 0.0544
         },
         "abr/24": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.9739
+          "p_poi": 0.9736
         },
         "mai/24": {
           "zona": "endemica",
           "pct": 40,
-          "p_poi": 0.6865
+          "p_poi": 0.6845
         },
         "jun/24": {
           "zona": "endemica",
-          "pct": 44,
-          "p_poi": 0.6865
+          "pct": 43,
+          "p_poi": 0.6845
         },
         "jul/24": {
           "zona": "baixa",
           "pct": 21,
-          "p_poi": 0.8805
+          "p_poi": 0.8794
         },
         "ago/24": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.9739
+          "p_poi": 0.9736
         },
         "set/24": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.9739
+          "p_poi": 0.9736
         },
         "out/24": {
           "zona": "baixa",
           "pct": 19,
-          "p_poi": 0.9392
+          "p_poi": 0.9386
         },
         "nov/24": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.4388
+          "pct": 62,
+          "p_poi": 0.4365
         },
         "dez/24": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.8805
+          "pct": 24,
+          "p_poi": 0.8794
         },
         "jan/25": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.6865
+          "pct": 38,
+          "p_poi": 0.6845
         },
         "fev/25": {
           "zona": "endemica",
           "pct": 74,
-          "p_poi": 0.2253
+          "p_poi": 0.2235
         },
         "mar/25": {
-          "zona": "endemica",
+          "zona": "baixa",
           "pct": 26,
-          "p_poi": 0.8805
+          "p_poi": 0.8794
         },
         "abr/25": {
           "zona": "abaixo",
@@ -880,78 +885,78 @@
         },
         "mai/25": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.0085
+          "pct": 97,
+          "p_poi": 0.0084
         },
         "jun/25": {
           "zona": "alerta",
-          "pct": 89,
-          "p_poi": 0.0551
+          "pct": 90,
+          "p_poi": 0.0544
         },
         "jul/25": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.2253
+          "pct": 78,
+          "p_poi": 0.2235
         },
         "ago/25": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.1486
+          "p_poi": 0.1472
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.4388
+          "pct": 59,
+          "p_poi": 0.4365
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.7951
+          "pct": 34,
+          "p_poi": 0.7936
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.4388
+          "pct": 57,
+          "p_poi": 0.4365
         },
         "dez/25": {
           "zona": "baixa",
-          "pct": 18,
-          "p_poi": 0.9392
+          "pct": 17,
+          "p_poi": 0.9386
         },
         "jan/26": {
           "zona": "alerta",
-          "pct": 82,
-          "p_poi": 0.2253
+          "pct": 83,
+          "p_poi": 0.2235
         },
         "fev/26": {
           "zona": "alerta",
-          "pct": 82,
-          "p_poi": 0.2253
+          "pct": 83,
+          "p_poi": 0.2235
         },
         "mar/26": {
           "zona": "endemica",
           "pct": 60,
-          "p_poi": 0.4388
+          "p_poi": 0.4365
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 47,
-          "p_poi": 0.6865
+          "pct": 48,
+          "p_poi": 0.6845
         },
         "mai/26": {
           "zona": "endemica",
-          "pct": 42,
-          "p_poi": 0.6865
+          "pct": 41,
+          "p_poi": 0.6845
         },
         "jun/26": {
           "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.2253
+          "pct": 76,
+          "p_poi": 0.2235
         },
         "jul/26": {
           "zona": "endemica",
           "pct": 28,
-          "p_poi": 0.7951
+          "p_poi": 0.7936
         },
         "ago/26": {
           "zona": "abaixo",
@@ -961,513 +966,523 @@
         "set/26": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.0166
+          "p_poi": 0.0164
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.6865
+          "pct": 47,
+          "p_poi": 0.6845
+        },
+        "nov/26": {
+          "zona": "epidemica",
+          "pct": 97,
+          "p_poi": 0.0084
         }
       }
     },
     "cvc": {
-      "p10": 66.37,
-      "p25": 70.12,
-      "p50": 74.7,
-      "p75": 78.92,
-      "p90": 81.82,
-      "mk_tau": -0.099,
-      "mk_p": 0.1573,
+      "p10": 66.49,
+      "p25": 70.03,
+      "p50": 74.56,
+      "p75": 78.78,
+      "p90": 81.8,
+      "mk_tau": -0.107,
+      "mk_p": 0.1267,
       "mk_dir": -1,
-      "sen": -0.038,
+      "sen": -0.04,
       "meses": {
         "jan/19": {
           "zona": "abaixo",
-          "pct": 11,
-          "p_poi": 0.8373
+          "pct": 10,
+          "p_poi": 0.8341
         },
         "fev/19": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.4215
+          "pct": 59,
+          "p_poi": 0.4163
         },
         "mar/19": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.7334
+          "pct": 24,
+          "p_poi": 0.729
         },
         "abr/19": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5135
+          "pct": 47,
+          "p_poi": 0.5082
         },
         "mai/19": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5599
+          "pct": 47,
+          "p_poi": 0.5546
         },
         "jun/19": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5599
+          "pct": 47,
+          "p_poi": 0.5546
         },
         "jul/19": {
           "zona": "baixa",
-          "pct": 21,
-          "p_poi": 0.7711
+          "pct": 22,
+          "p_poi": 0.7671
         },
         "ago/19": {
           "zona": "endemica",
-          "pct": 47,
-          "p_poi": 0.5135
+          "pct": 48,
+          "p_poi": 0.5082
         },
         "set/19": {
           "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.2939
+          "pct": 76,
+          "p_poi": 0.2893
         },
         "out/19": {
           "zona": "baixa",
-          "pct": 21,
-          "p_poi": 0.7334
+          "pct": 22,
+          "p_poi": 0.729
         },
         "nov/19": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.6929
+          "pct": 24,
+          "p_poi": 0.6883
         },
         "dez/19": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5599
+          "pct": 47,
+          "p_poi": 0.5546
         },
         "jan/20": {
           "zona": "baixa",
-          "pct": 21,
-          "p_poi": 0.7334
+          "pct": 22,
+          "p_poi": 0.729
         },
         "fev/20": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.9574
+          "p_poi": 0.9562
         },
         "mar/20": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3771
+          "pct": 64,
+          "p_poi": 0.372
         },
         "abr/20": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0751
+          "p_poi": 0.0732
         },
         "mai/20": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.4672
+          "pct": 50,
+          "p_poi": 0.4619
         },
         "jun/20": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.8059
+          "p_poi": 0.8022
         },
         "jul/20": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.1344
+          "pct": 97,
+          "p_poi": 0.1315
         },
         "ago/20": {
           "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.2939
+          "pct": 76,
+          "p_poi": 0.2893
         },
         "set/20": {
           "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.2939
+          "pct": 76,
+          "p_poi": 0.2893
         },
         "out/20": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.6056
+          "pct": 40,
+          "p_poi": 0.6005
         },
         "nov/20": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.1344
+          "pct": 97,
+          "p_poi": 0.1315
         },
         "dez/20": {
           "zona": "endemica",
-          "pct": 28,
-          "p_poi": 0.6502
+          "pct": 29,
+          "p_poi": 0.6452
         },
         "jan/21": {
           "zona": "alerta",
           "pct": 79,
-          "p_poi": 0.256
+          "p_poi": 0.2517
         },
         "fev/21": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0921
+          "p_poi": 0.0898
         },
         "mar/21": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3771
+          "pct": 64,
+          "p_poi": 0.372
         },
         "abr/21": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.1601
+          "pct": 97,
+          "p_poi": 0.1568
         },
         "mai/21": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.2209
+          "p_poi": 0.2169
         },
         "jun/21": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.5135
+          "pct": 50,
+          "p_poi": 0.5082
         },
         "jul/21": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.2209
+          "p_poi": 0.2169
         },
         "ago/21": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.1118
+          "pct": 97,
+          "p_poi": 0.1092
         },
         "set/21": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.2209
+          "p_poi": 0.2169
         },
         "out/21": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.3344
+          "p_poi": 0.3295
         },
         "nov/21": {
           "zona": "alerta",
-          "pct": 82,
-          "p_poi": 0.256
+          "pct": 83,
+          "p_poi": 0.2517
         },
         "dez/21": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.3344
+          "pct": 71,
+          "p_poi": 0.3295
         },
         "jan/22": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.5135
+          "pct": 50,
+          "p_poi": 0.5082
         },
         "fev/22": {
           "zona": "abaixo",
-          "pct": 4,
-          "p_poi": 0.9907
+          "pct": 3,
+          "p_poi": 0.9904
         },
         "mar/22": {
           "zona": "endemica",
-          "pct": 65,
-          "p_poi": 0.3771
+          "pct": 66,
+          "p_poi": 0.372
         },
         "abr/22": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.189
+          "p_poi": 0.1853
         },
         "mai/22": {
           "zona": "baixa",
-          "pct": 21,
-          "p_poi": 0.7711
+          "pct": 22,
+          "p_poi": 0.7671
         },
         "jun/22": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.4215
+          "pct": 57,
+          "p_poi": 0.4163
         },
         "jul/22": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.3771
+          "pct": 62,
+          "p_poi": 0.372
         },
         "ago/22": {
           "zona": "alerta",
           "pct": 79,
-          "p_poi": 0.2939
+          "p_poi": 0.2893
         },
         "set/22": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.2939
+          "pct": 78,
+          "p_poi": 0.2893
         },
         "out/22": {
           "zona": "baixa",
-          "pct": 19,
-          "p_poi": 0.7711
+          "pct": 21,
+          "p_poi": 0.7671
         },
         "nov/22": {
           "zona": "alerta",
           "pct": 81,
-          "p_poi": 0.256
+          "p_poi": 0.2517
         },
         "dez/22": {
           "zona": "endemica",
-          "pct": 51,
-          "p_poi": 0.4672
+          "pct": 52,
+          "p_poi": 0.4619
         },
         "jan/23": {
           "zona": "alerta",
-          "pct": 89,
-          "p_poi": 0.189
+          "pct": 90,
+          "p_poi": 0.1853
         },
         "fev/23": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3771
+          "pct": 64,
+          "p_poi": 0.372
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.3344
+          "pct": 71,
+          "p_poi": 0.3295
         },
         "abr/23": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.6056
+          "pct": 36,
+          "p_poi": 0.6005
         },
         "mai/23": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.4215
+          "pct": 59,
+          "p_poi": 0.4163
         },
         "jun/23": {
           "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.2939
+          "pct": 76,
+          "p_poi": 0.2893
         },
         "jul/23": {
           "zona": "endemica",
           "pct": 72,
-          "p_poi": 0.3344
+          "p_poi": 0.3295
         },
         "ago/23": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.189
+          "pct": 97,
+          "p_poi": 0.1853
         },
         "set/23": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.1118
+          "p_poi": 0.1092
         },
         "out/23": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.3344
+          "pct": 69,
+          "p_poi": 0.3295
         },
         "nov/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.7334
+          "pct": 24,
+          "p_poi": 0.729
         },
         "dez/23": {
           "zona": "baixa",
-          "pct": 18,
-          "p_poi": 0.7711
+          "pct": 19,
+          "p_poi": 0.7671
         },
         "jan/24": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.8059
+          "p_poi": 0.8022
         },
         "fev/24": {
           "zona": "abaixo",
           "pct": 2,
-          "p_poi": 0.9987
+          "p_poi": 0.9986
         },
         "mar/24": {
           "zona": "endemica",
-          "pct": 40,
-          "p_poi": 0.6056
+          "pct": 41,
+          "p_poi": 0.6005
         },
         "abr/24": {
           "zona": "endemica",
           "pct": 74,
-          "p_poi": 0.3344
+          "p_poi": 0.3295
         },
         "mai/24": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.189
+          "p_poi": 0.1853
         },
         "jun/24": {
           "zona": "alerta",
-          "pct": 82,
-          "p_poi": 0.256
+          "pct": 83,
+          "p_poi": 0.2517
         },
         "jul/24": {
           "zona": "epidemica",
           "pct": 95,
-          "p_poi": 0.189
+          "p_poi": 0.1853
         },
         "ago/24": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0139
+          "p_poi": 0.0134
         },
         "set/24": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.189
+          "p_poi": 0.1853
         },
         "out/24": {
           "zona": "endemica",
-          "pct": 44,
-          "p_poi": 0.5599
+          "pct": 45,
+          "p_poi": 0.5546
         },
         "nov/24": {
           "zona": "alerta",
           "pct": 88,
-          "p_poi": 0.189
+          "p_poi": 0.1853
         },
         "dez/24": {
           "zona": "endemica",
           "pct": 53,
-          "p_poi": 0.4672
+          "p_poi": 0.4619
         },
         "jan/25": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.3771
+          "p_poi": 0.372
         },
         "fev/25": {
           "zona": "endemica",
           "pct": 60,
-          "p_poi": 0.4215
+          "p_poi": 0.4163
         },
         "mar/25": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.9676
+          "p_poi": 0.9666
         },
         "abr/25": {
           "zona": "abaixo",
           "pct": 7,
-          "p_poi": 0.8654
+          "p_poi": 0.8625
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.6502
+          "pct": 31,
+          "p_poi": 0.6452
         },
         "jun/25": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.6929
+          "pct": 26,
+          "p_poi": 0.6883
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 47,
-          "p_poi": 0.5135
+          "pct": 48,
+          "p_poi": 0.5082
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 26,
-          "p_poi": 0.6929
+          "pct": 28,
+          "p_poi": 0.6883
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.6502
+          "pct": 33,
+          "p_poi": 0.6452
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 28,
-          "p_poi": 0.6502
+          "pct": 29,
+          "p_poi": 0.6452
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.6056
+          "pct": 38,
+          "p_poi": 0.6005
         },
         "dez/25": {
           "zona": "abaixo",
-          "pct": 11,
-          "p_poi": 0.8373
+          "pct": 10,
+          "p_poi": 0.8341
         },
         "jan/26": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.8059
+          "p_poi": 0.8022
         },
         "fev/26": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.8059
+          "p_poi": 0.8022
         },
         "mar/26": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.8654
+          "p_poi": 0.8625
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5599
+          "pct": 47,
+          "p_poi": 0.5546
         },
         "mai/26": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.256
+          "p_poi": 0.2517
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 42,
-          "p_poi": 0.6056
+          "pct": 43,
+          "p_poi": 0.6005
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.6056
+          "pct": 40,
+          "p_poi": 0.6005
         },
         "ago/26": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.4672
+          "pct": 55,
+          "p_poi": 0.4619
         },
         "set/26": {
           "zona": "endemica",
-          "pct": 33,
-          "p_poi": 0.6056
+          "pct": 34,
+          "p_poi": 0.6005
         },
         "out/26": {
           "zona": "baixa",
-          "pct": 16,
-          "p_poi": 0.8059
+          "pct": 17,
+          "p_poi": 0.8022
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 29,
+          "p_poi": 0.6452
         }
       }
     },
     "svd": {
-      "p10": 68.87,
+      "p10": 68.92,
       "p25": 73.37,
-      "p50": 76.74,
-      "p75": 81.1,
-      "p90": 83.13,
-      "mk_tau": -0.081,
-      "mk_p": 0.2462,
+      "p50": 76.72,
+      "p75": 80.94,
+      "p90": 83.11,
+      "mk_tau": -0.073,
+      "mk_p": 0.2961,
       "mk_dir": -1,
-      "sen": -0.033,
+      "sen": -0.03,
       "meses": {
         "jan/19": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.87
+          "p_poi": 0.8702
         },
         "fev/19": {
           "zona": "abaixo",
@@ -1477,302 +1492,302 @@
         "mar/19": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.7428
+          "p_poi": 0.7431
         },
         "abr/19": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.7428
+          "p_poi": 0.7431
         },
         "mai/19": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.7793
+          "p_poi": 0.7795
         },
         "jun/19": {
           "zona": "endemica",
           "pct": 40,
-          "p_poi": 0.574
+          "p_poi": 0.5743
         },
         "jul/19": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.6187
+          "pct": 31,
+          "p_poi": 0.619
         },
         "ago/19": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.2713
+          "p_poi": 0.2716
         },
         "set/19": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.7036
+          "p_poi": 0.7039
         },
         "out/19": {
           "zona": "endemica",
           "pct": 53,
-          "p_poi": 0.4828
+          "p_poi": 0.4831
         },
         "nov/19": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3932
+          "pct": 64,
+          "p_poi": 0.3935
         },
         "dez/19": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.1729
+          "p_poi": 0.1731
         },
         "jan/20": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.87
+          "p_poi": 0.8702
         },
         "fev/20": {
           "zona": "abaixo",
           "pct": 7,
-          "p_poi": 0.8431
+          "p_poi": 0.8432
         },
         "mar/20": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.2027
+          "p_poi": 0.203
         },
         "abr/20": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0681
+          "p_poi": 0.0682
         },
         "mai/20": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3932
+          "pct": 64,
+          "p_poi": 0.3935
         },
         "jun/20": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.8937
+          "p_poi": 0.8939
         },
         "jul/20": {
           "zona": "alerta",
           "pct": 79,
-          "p_poi": 0.2713
+          "p_poi": 0.2716
         },
         "ago/20": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.7793
+          "p_poi": 0.7795
         },
         "set/20": {
           "zona": "alerta",
           "pct": 79,
-          "p_poi": 0.2713
+          "p_poi": 0.2716
         },
         "out/20": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3505
+          "pct": 64,
+          "p_poi": 0.3508
         },
         "nov/20": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0835
+          "p_poi": 0.0837
         },
         "dez/20": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.2027
+          "p_poi": 0.203
         },
         "jan/21": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3932
+          "pct": 64,
+          "p_poi": 0.3935
         },
         "fev/21": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.4375
+          "pct": 55,
+          "p_poi": 0.4378
         },
         "mar/21": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.1462
+          "p_poi": 0.1463
         },
         "abr/21": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.1729
+          "pct": 97,
+          "p_poi": 0.1731
         },
         "mai/21": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.2356
+          "p_poi": 0.2358
         },
         "jun/21": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3932
+          "pct": 64,
+          "p_poi": 0.3935
         },
         "jul/21": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.2027
+          "p_poi": 0.203
         },
         "ago/21": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.1016
+          "p_poi": 0.1017
         },
         "set/21": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.1729
+          "p_poi": 0.1731
         },
         "out/21": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.2356
+          "p_poi": 0.2358
         },
         "nov/21": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.1729
+          "p_poi": 0.1731
         },
         "dez/21": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.4375
+          "pct": 59,
+          "p_poi": 0.4378
         },
         "jan/22": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.2356
+          "p_poi": 0.2358
         },
         "fev/22": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.4375
+          "pct": 55,
+          "p_poi": 0.4378
         },
         "mar/22": {
           "zona": "endemica",
           "pct": 72,
-          "p_poi": 0.3505
+          "p_poi": 0.3508
         },
         "abr/22": {
           "zona": "alerta",
           "pct": 79,
-          "p_poi": 0.2713
+          "p_poi": 0.2716
         },
         "mai/22": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.8431
+          "p_poi": 0.8432
         },
         "jun/22": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.6187
+          "pct": 31,
+          "p_poi": 0.619
         },
         "jul/22": {
           "zona": "endemica",
           "pct": 60,
-          "p_poi": 0.3932
+          "p_poi": 0.3935
         },
         "ago/22": {
           "zona": "endemica",
-          "pct": 51,
-          "p_poi": 0.4828
+          "pct": 52,
+          "p_poi": 0.4831
         },
         "set/22": {
           "zona": "epidemica",
           "pct": 95,
-          "p_poi": 0.1729
+          "p_poi": 0.1731
         },
         "out/22": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.3505
+          "pct": 69,
+          "p_poi": 0.3508
         },
         "nov/22": {
           "zona": "alerta",
           "pct": 81,
-          "p_poi": 0.2713
+          "p_poi": 0.2716
         },
         "dez/22": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3932
+          "pct": 64,
+          "p_poi": 0.3935
         },
         "jan/23": {
           "zona": "alerta",
           "pct": 88,
-          "p_poi": 0.2356
+          "p_poi": 0.2358
         },
         "fev/23": {
           "zona": "endemica",
           "pct": 72,
-          "p_poi": 0.3505
+          "p_poi": 0.3508
         },
         "mar/23": {
           "zona": "baixa",
-          "pct": 18,
-          "p_poi": 0.7036
+          "pct": 17,
+          "p_poi": 0.7039
         },
         "abr/23": {
           "zona": "endemica",
           "pct": 47,
-          "p_poi": 0.5284
+          "p_poi": 0.5288
         },
         "mai/23": {
-          "zona": "endemica",
+          "zona": "baixa",
           "pct": 26,
-          "p_poi": 0.6621
+          "p_poi": 0.6624
         },
         "jun/23": {
           "zona": "baixa",
           "pct": 12,
-          "p_poi": 0.8128
+          "p_poi": 0.813
         },
         "jul/23": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.1729
+          "p_poi": 0.1731
         },
         "ago/23": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.2356
+          "p_poi": 0.2358
         },
         "set/23": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.2713
+          "p_poi": 0.2716
         },
         "out/23": {
           "zona": "endemica",
-          "pct": 65,
-          "p_poi": 0.3505
+          "pct": 66,
+          "p_poi": 0.3508
         },
         "nov/23": {
           "zona": "endemica",
           "pct": 53,
-          "p_poi": 0.4828
+          "p_poi": 0.4831
         },
         "dez/23": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.7428
+          "p_poi": 0.7431
         },
         "jan/24": {
           "zona": "abaixo",
-          "pct": 4,
+          "pct": 3,
           "p_poi": 0.9979
         },
         "fev/24": {
           "zona": "endemica",
           "pct": 40,
-          "p_poi": 0.574
+          "p_poi": 0.5743
         },
         "mar/24": {
           "zona": "abaixo",
@@ -1781,176 +1796,181 @@
         },
         "abr/24": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.3097
+          "pct": 78,
+          "p_poi": 0.31
         },
         "mai/24": {
           "zona": "alerta",
-          "pct": 89,
-          "p_poi": 0.2356
+          "pct": 90,
+          "p_poi": 0.2358
         },
         "jun/24": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.2027
+          "p_poi": 0.203
         },
         "jul/24": {
           "zona": "alerta",
-          "pct": 82,
-          "p_poi": 0.2713
+          "pct": 83,
+          "p_poi": 0.2716
         },
         "ago/24": {
           "zona": "epidemica",
-          "pct": 96,
-          "p_poi": 0.1729
+          "pct": 97,
+          "p_poi": 0.1731
         },
         "set/24": {
           "zona": "endemica",
-          "pct": 42,
-          "p_poi": 0.5284
+          "pct": 41,
+          "p_poi": 0.5288
         },
         "out/24": {
           "zona": "baixa",
           "pct": 14,
-          "p_poi": 0.7793
+          "p_poi": 0.7795
         },
         "nov/24": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.574
+          "pct": 36,
+          "p_poi": 0.5743
         },
         "dez/24": {
           "zona": "endemica",
-          "pct": 58,
-          "p_poi": 0.4375
+          "pct": 59,
+          "p_poi": 0.4378
         },
         "jan/25": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.4375
+          "pct": 57,
+          "p_poi": 0.4378
         },
         "fev/25": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.6187
+          "pct": 29,
+          "p_poi": 0.619
         },
         "mar/25": {
           "zona": "baixa",
           "pct": 19,
-          "p_poi": 0.6621
+          "p_poi": 0.6624
         },
         "abr/25": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.9142
+          "p_poi": 0.9144
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.5284
+          "pct": 48,
+          "p_poi": 0.5288
         },
         "jun/25": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.574
+          "pct": 34,
+          "p_poi": 0.5743
         },
         "jul/25": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.6621
+          "pct": 22,
+          "p_poi": 0.6624
         },
         "ago/25": {
           "zona": "endemica",
           "pct": 74,
-          "p_poi": 0.3505
+          "p_poi": 0.3508
         },
         "set/25": {
           "zona": "abaixo",
           "pct": 7,
-          "p_poi": 0.8431
+          "p_poi": 0.8432
         },
         "out/25": {
           "zona": "endemica",
           "pct": 28,
-          "p_poi": 0.6621
+          "p_poi": 0.6624
         },
         "nov/25": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.6187
+          "p_poi": 0.619
         },
         "dez/25": {
           "zona": "abaixo",
-          "pct": 11,
-          "p_poi": 0.8128
+          "pct": 10,
+          "p_poi": 0.813
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5284
+          "pct": 45,
+          "p_poi": 0.5288
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5284
+          "pct": 45,
+          "p_poi": 0.5288
         },
         "mar/26": {
           "zona": "baixa",
           "pct": 21,
-          "p_poi": 0.6621
+          "p_poi": 0.6624
         },
         "abr/26": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.6621
+          "pct": 24,
+          "p_poi": 0.6624
         },
         "mai/26": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.3505
+          "p_poi": 0.3508
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.3932
+          "pct": 62,
+          "p_poi": 0.3935
         },
         "jul/26": {
           "zona": "alerta",
-          "pct": 75,
-          "p_poi": 0.3097
+          "pct": 76,
+          "p_poi": 0.31
         },
         "ago/26": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.1462
+          "p_poi": 0.1463
         },
         "set/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.574
+          "pct": 38,
+          "p_poi": 0.5743
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 49,
-          "p_poi": 0.4828
+          "pct": 50,
+          "p_poi": 0.4831
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 72,
+          "p_poi": 0.3508
         }
       }
     }
   },
   "utic": {
     "ref_inicio": "abr/22",
-    "ref_fim": "set/26",
-    "n_ref": 54,
+    "ref_fim": "out/26",
+    "n_ref": 55,
     "pav": {
       "p10": 0,
-      "p25": 7.49,
-      "p50": 12.5,
-      "p75": 20.49,
-      "p90": 24.73,
-      "mk_tau": -0.08,
-      "mk_p": 0.3989,
+      "p25": 7.52,
+      "p50": 12.88,
+      "p75": 20.28,
+      "p90": 24.68,
+      "mk_tau": -0.081,
+      "mk_p": 0.3839,
       "mk_dir": -1,
-      "sen": -0.059,
+      "sen": -0.057,
       "meses": {
         "abr/22": {
           "zona": "baixa",
@@ -1959,8 +1979,8 @@
         },
         "mai/22": {
           "zona": "endemica",
-          "pct": 74,
-          "p_poi": 0.0595
+          "pct": 75,
+          "p_poi": 0.0592
         },
         "jun/22": {
           "zona": "epidemica",
@@ -1975,7 +1995,7 @@
         "ago/22": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.0362
+          "p_poi": 0.036
         },
         "set/22": {
           "zona": "alerta",
@@ -1985,7 +2005,7 @@
         "out/22": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9228
+          "p_poi": 0.9224
         },
         "nov/22": {
           "zona": "baixa",
@@ -1995,12 +2015,12 @@
         "dez/22": {
           "zona": "endemica",
           "pct": 44,
-          "p_poi": 0.7924
+          "p_poi": 0.7916
         },
         "jan/23": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.487
+          "pct": 62,
+          "p_poi": 0.4859
         },
         "fev/23": {
           "zona": "epidemica",
@@ -2010,7 +2030,7 @@
         "mar/23": {
           "zona": "alerta",
           "pct": 78,
-          "p_poi": 0.0362
+          "p_poi": 0.036
         },
         "abr/23": {
           "zona": "epidemica",
@@ -2020,7 +2040,7 @@
         "mai/23": {
           "zona": "endemica",
           "pct": 56,
-          "p_poi": 0.5957
+          "p_poi": 0.5946
         },
         "jun/23": {
           "zona": "baixa",
@@ -2029,8 +2049,8 @@
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5957
+          "pct": 53,
+          "p_poi": 0.5946
         },
         "ago/23": {
           "zona": "baixa",
@@ -2039,8 +2059,8 @@
         },
         "set/23": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.487
+          "pct": 58,
+          "p_poi": 0.4859
         },
         "out/23": {
           "zona": "epidemica",
@@ -2049,33 +2069,33 @@
         },
         "nov/23": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.7
+          "pct": 47,
+          "p_poi": 0.6991
         },
         "dez/23": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.9228
+          "pct": 29,
+          "p_poi": 0.9224
         },
         "jan/24": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.7
+          "pct": 49,
+          "p_poi": 0.6991
         },
         "fev/24": {
           "zona": "alerta",
           "pct": 85,
-          "p_poi": 0.0119
+          "p_poi": 0.0118
         },
         "mar/24": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.2063
+          "p_poi": 0.2055
         },
         "abr/24": {
           "zona": "alerta",
           "pct": 76,
-          "p_poi": 0.0362
+          "p_poi": 0.036
         },
         "mai/24": {
           "zona": "baixa",
@@ -2085,16 +2105,16 @@
         "jun/24": {
           "zona": "endemica",
           "pct": 69,
-          "p_poi": 0.1422
+          "p_poi": 0.1415
         },
         "jul/24": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3818
+          "pct": 64,
+          "p_poi": 0.3807
         },
         "ago/24": {
           "zona": "baixa",
-          "pct": 19,
+          "pct": 18,
           "p_poi": 0.9975
         },
         "set/24": {
@@ -2104,23 +2124,23 @@
         },
         "out/24": {
           "zona": "endemica",
-          "pct": 28,
-          "p_poi": 0.9596
+          "pct": 27,
+          "p_poi": 0.9594
         },
         "nov/24": {
           "zona": "endemica",
           "pct": 65,
-          "p_poi": 0.2868
+          "p_poi": 0.2858
         },
         "dez/24": {
           "zona": "baixa",
-          "pct": 17,
+          "pct": 16,
           "p_poi": 0.9993
         },
         "jan/25": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.5957
+          "pct": 51,
+          "p_poi": 0.5946
         },
         "fev/25": {
           "zona": "baixa",
@@ -2129,8 +2149,8 @@
         },
         "mar/25": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.7
+          "pct": 47,
+          "p_poi": 0.6991
         },
         "abr/25": {
           "zona": "alerta",
@@ -2139,38 +2159,38 @@
         },
         "mai/25": {
           "zona": "alerta",
-          "pct": 83,
-          "p_poi": 0.0119
+          "pct": 84,
+          "p_poi": 0.0118
         },
         "jun/25": {
           "zona": "epidemica",
-          "pct": 94,
+          "pct": 95,
           "p_poi": 0
         },
         "jul/25": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0034
+          "p_poi": 0.0033
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.8674
+          "pct": 36,
+          "p_poi": 0.8669
         },
         "set/25": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.0212
+          "pct": 82,
+          "p_poi": 0.021
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.8674
+          "pct": 36,
+          "p_poi": 0.8669
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.487
+          "pct": 60,
+          "p_poi": 0.4859
         },
         "dez/25": {
           "zona": "baixa",
@@ -2179,23 +2199,23 @@
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 72,
-          "p_poi": 0.0939
+          "pct": 73,
+          "p_poi": 0.0934
         },
         "fev/26": {
           "zona": "baixa",
           "pct": 24,
-          "p_poi": 0.9813
+          "p_poi": 0.9812
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.7924
+          "pct": 42,
+          "p_poi": 0.7916
         },
         "abr/26": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.9228
+          "p_poi": 0.9224
         },
         "mai/26": {
           "zona": "baixa",
@@ -2204,91 +2224,96 @@
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.8674
+          "pct": 40,
+          "p_poi": 0.8669
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.8674
+          "pct": 38,
+          "p_poi": 0.8669
         },
         "ago/26": {
           "zona": "baixa",
-          "pct": 26,
-          "p_poi": 0.9813
+          "pct": 25,
+          "p_poi": 0.9812
         },
         "set/26": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.1422
+          "pct": 71,
+          "p_poi": 0.1415
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5957
+          "pct": 55,
+          "p_poi": 0.5946
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 44,
+          "p_poi": 0.6991
         }
       }
     },
     "ipcs": {
       "p10": 0,
       "p25": 0,
-      "p50": 6.67,
-      "p75": 10.44,
-      "p90": 17.01,
-      "mk_tau": 0.028,
-      "mk_p": 0.7736,
+      "p50": 7.63,
+      "p75": 10.64,
+      "p90": 17.6,
+      "mk_tau": 0.024,
+      "mk_p": 0.8073,
       "mk_dir": 1,
       "sen": 0,
       "meses": {
         "abr/22": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "mai/22": {
           "zona": "alerta",
-          "pct": 80,
-          "p_poi": 0.0752
+          "pct": 78,
+          "p_poi": 0.0855
         },
         "jun/22": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "jul/22": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.465
+          "pct": 55,
+          "p_poi": 0.4906
         },
         "ago/22": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "set/22": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "out/22": {
           "zona": "alerta",
-          "pct": 87,
-          "p_poi": 0.0095
+          "pct": 85,
+          "p_poi": 0.0115
         },
         "nov/22": {
           "zona": "endemica",
-          "pct": 69,
-          "p_poi": 0.3283
+          "pct": 67,
+          "p_poi": 0.3524
         },
         "dez/22": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.0003
+          "p_poi": 0.0004
         },
         "jan/23": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "fev/23": {
           "zona": "epidemica",
@@ -2297,103 +2322,103 @@
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.465
+          "pct": 51,
+          "p_poi": 0.4906
         },
         "abr/23": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3283
+          "pct": 62,
+          "p_poi": 0.3524
         },
         "mai/23": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.938
+          "pct": 36,
+          "p_poi": 0.9448
         },
         "jun/23": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.7507
+          "pct": 49,
+          "p_poi": 0.7698
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 74,
-          "p_poi": 0.2156
+          "pct": 73,
+          "p_poi": 0.2356
         },
         "ago/23": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3283
+          "pct": 62,
+          "p_poi": 0.3524
         },
         "set/23": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.0401
+          "pct": 80,
+          "p_poi": 0.0466
         },
         "out/23": {
           "zona": "endemica",
           "pct": 44,
-          "p_poi": 0.8627
+          "p_poi": 0.8754
         },
         "nov/23": {
-          "zona": "alerta",
-          "pct": 76,
-          "p_poi": 0.1318
+          "zona": "endemica",
+          "pct": 75,
+          "p_poi": 0.1469
         },
         "dez/23": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "jan/24": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.8627
+          "pct": 47,
+          "p_poi": 0.8754
         },
         "fev/24": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "mar/24": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3283
+          "pct": 62,
+          "p_poi": 0.3524
         },
         "abr/24": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "mai/24": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "jun/24": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.465
+          "pct": 56,
+          "p_poi": 0.4906
         },
         "jul/24": {
           "zona": "endemica",
-          "pct": 65,
-          "p_poi": 0.3283
+          "pct": 64,
+          "p_poi": 0.3524
         },
         "ago/24": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "set/24": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "out/24": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "nov/24": {
           "zona": "epidemica",
@@ -2402,18 +2427,18 @@
         },
         "dez/24": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.3283
+          "pct": 69,
+          "p_poi": 0.3524
         },
         "jan/25": {
           "zona": "endemica",
-          "pct": 69,
-          "p_poi": 0.3283
+          "pct": 67,
+          "p_poi": 0.3524
         },
         "fev/25": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "mar/25": {
           "zona": "epidemica",
@@ -2423,408 +2448,418 @@
         "abr/25": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0007
+          "p_poi": 0.0009
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 72,
-          "p_poi": 0.2156
+          "pct": 71,
+          "p_poi": 0.2356
         },
         "jun/25": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "jul/25": {
           "zona": "alerta",
-          "pct": 83,
-          "p_poi": 0.0201
+          "pct": 82,
+          "p_poi": 0.0238
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.8627
+          "pct": 45,
+          "p_poi": 0.8754
         },
         "set/25": {
           "zona": "epidemica",
-          "pct": 94,
-          "p_poi": 0.0003
+          "pct": 95,
+          "p_poi": 0.0004
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.938
+          "pct": 40,
+          "p_poi": 0.9448
         },
         "nov/25": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.938
+          "p_poi": 0.9448
         },
         "dez/25": {
           "zona": "alerta",
-          "pct": 89,
-          "p_poi": 0.0095
+          "pct": 87,
+          "p_poi": 0.0115
         },
         "jan/26": {
           "zona": "alerta",
-          "pct": 85,
-          "p_poi": 0.0201
+          "pct": 84,
+          "p_poi": 0.0238
         },
         "fev/26": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 56,
-          "p_poi": 0.465
+          "pct": 55,
+          "p_poi": 0.4906
         },
         "abr/26": {
           "zona": "endemica",
           "pct": 35,
-          "p_poi": 0.938
+          "p_poi": 0.9448
         },
         "mai/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.938
+          "pct": 38,
+          "p_poi": 0.9448
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.938
+          "pct": 42,
+          "p_poi": 0.9448
         },
         "jul/26": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "ago/26": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.9994
+          "p_poi": 0.9995
         },
         "set/26": {
           "zona": "alerta",
-          "pct": 78,
-          "p_poi": 0.1318
+          "pct": 76,
+          "p_poi": 0.1469
         },
         "out/26": {
-          "zona": "epidemica",
+          "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.0018
+          "p_poi": 0.0023
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 45,
+          "p_poi": 0.8754
         }
       }
     },
     "cvc": {
-      "p10": 69.13,
-      "p25": 72.67,
-      "p50": 78.18,
-      "p75": 83.2,
-      "p90": 87.98,
-      "mk_tau": -0.098,
-      "mk_p": 0.2959,
+      "p10": 68.84,
+      "p25": 72.6,
+      "p50": 78.04,
+      "p75": 83.14,
+      "p90": 87.91,
+      "mk_tau": -0.105,
+      "mk_p": 0.2552,
       "mk_dir": -1,
-      "sen": -0.066,
+      "sen": -0.073,
       "meses": {
         "abr/22": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.43
+          "pct": 58,
+          "p_poi": 0.4225
         },
         "mai/22": {
           "zona": "epidemica",
           "pct": 96,
-          "p_poi": 0.1006
+          "p_poi": 0.0971
         },
         "jun/22": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0828
+          "p_poi": 0.0799
         },
         "jul/22": {
           "zona": "baixa",
-          "pct": 15,
-          "p_poi": 0.8347
+          "pct": 16,
+          "p_poi": 0.83
         },
         "ago/22": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.4746
+          "pct": 55,
+          "p_poi": 0.467
         },
         "set/22": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.5197
+          "pct": 53,
+          "p_poi": 0.5121
         },
         "out/22": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.2668
+          "p_poi": 0.2605
         },
         "nov/22": {
           "zona": "endemica",
-          "pct": 35,
-          "p_poi": 0.6939
+          "pct": 36,
+          "p_poi": 0.6872
         },
         "dez/22": {
           "zona": "endemica",
-          "pct": 33,
-          "p_poi": 0.6939
+          "pct": 35,
+          "p_poi": 0.6872
         },
         "jan/23": {
           "zona": "endemica",
-          "pct": 74,
-          "p_poi": 0.3044
+          "pct": 75,
+          "p_poi": 0.2977
         },
         "fev/23": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0214
+          "p_poi": 0.0204
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.3444
+          "pct": 71,
+          "p_poi": 0.3374
         },
         "abr/23": {
           "zona": "abaixo",
-          "pct": 6,
-          "p_poi": 0.9544
+          "pct": 5,
+          "p_poi": 0.9526
         },
         "mai/23": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.121
+          "p_poi": 0.1171
         },
         "jun/23": {
-          "zona": "abaixo",
-          "pct": 11,
-          "p_poi": 0.8623
+          "zona": "baixa",
+          "pct": 13,
+          "p_poi": 0.8582
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.6524
+          "pct": 38,
+          "p_poi": 0.6454
         },
         "ago/23": {
           "zona": "endemica",
           "pct": 69,
-          "p_poi": 0.3444
+          "p_poi": 0.3374
         },
         "set/23": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.2668
+          "pct": 82,
+          "p_poi": 0.2605
         },
         "out/23": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.5648
+          "pct": 49,
+          "p_poi": 0.5572
         },
         "nov/23": {
           "zona": "baixa",
-          "pct": 17,
-          "p_poi": 0.8039
+          "pct": 18,
+          "p_poi": 0.7987
         },
         "dez/23": {
           "zona": "alerta",
           "pct": 85,
-          "p_poi": 0.1705
+          "p_poi": 0.1656
         },
         "jan/24": {
           "zona": "baixa",
-          "pct": 13,
-          "p_poi": 0.8347
+          "pct": 15,
+          "p_poi": 0.83
         },
         "fev/24": {
           "zona": "baixa",
-          "pct": 24,
-          "p_poi": 0.7333
+          "pct": 25,
+          "p_poi": 0.727
         },
         "mar/24": {
           "zona": "alerta",
           "pct": 78,
-          "p_poi": 0.3044
+          "p_poi": 0.2977
         },
         "abr/24": {
           "zona": "alerta",
-          "pct": 83,
-          "p_poi": 0.1997
+          "pct": 84,
+          "p_poi": 0.1943
         },
         "mai/24": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.6524
+          "pct": 40,
+          "p_poi": 0.6454
         },
         "jun/24": {
           "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.1705
+          "p_poi": 0.1656
         },
         "jul/24": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.43
+          "pct": 64,
+          "p_poi": 0.4225
         },
         "ago/24": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.43
+          "pct": 62,
+          "p_poi": 0.4225
         },
         "set/24": {
           "zona": "abaixo",
           "pct": 2,
-          "p_poi": 0.9801
+          "p_poi": 0.9792
         },
         "out/24": {
           "zona": "abaixo",
           "pct": 7,
-          "p_poi": 0.9416
+          "p_poi": 0.9394
         },
         "nov/24": {
           "zona": "abaixo",
           "pct": 4,
-          "p_poi": 0.9544
+          "p_poi": 0.9526
         },
         "dez/24": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5648
+          "pct": 47,
+          "p_poi": 0.5572
         },
         "jan/25": {
-          "zona": "baixa",
-          "pct": 26,
-          "p_poi": 0.7333
+          "zona": "endemica",
+          "pct": 27,
+          "p_poi": 0.727
         },
         "fev/25": {
           "zona": "abaixo",
           "pct": 9,
-          "p_poi": 0.8867
+          "p_poi": 0.8831
         },
         "mar/25": {
           "zona": "baixa",
-          "pct": 20,
-          "p_poi": 0.77
+          "pct": 22,
+          "p_poi": 0.7643
         },
         "abr/25": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.5197
+          "pct": 51,
+          "p_poi": 0.5121
         },
         "mai/25": {
           "zona": "alerta",
           "pct": 76,
-          "p_poi": 0.3044
+          "p_poi": 0.2977
         },
         "jun/25": {
           "zona": "endemica",
-          "pct": 44,
-          "p_poi": 0.6092
+          "pct": 45,
+          "p_poi": 0.6019
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.6524
+          "pct": 42,
+          "p_poi": 0.6454
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 28,
-          "p_poi": 0.7333
+          "pct": 29,
+          "p_poi": 0.727
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.7333
+          "pct": 31,
+          "p_poi": 0.727
         },
         "out/25": {
           "zona": "epidemica",
-          "pct": 94,
-          "p_poi": 0.1006
+          "pct": 95,
+          "p_poi": 0.0971
         },
         "nov/25": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.1442
+          "p_poi": 0.1398
         },
         "dez/25": {
           "zona": "baixa",
-          "pct": 19,
-          "p_poi": 0.8039
+          "pct": 20,
+          "p_poi": 0.7987
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.6092
+          "pct": 44,
+          "p_poi": 0.6019
         },
         "fev/26": {
           "zona": "baixa",
-          "pct": 22,
-          "p_poi": 0.77
+          "pct": 24,
+          "p_poi": 0.7643
         },
         "mar/26": {
           "zona": "alerta",
           "pct": 87,
-          "p_poi": 0.1705
+          "p_poi": 0.1656
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 72,
-          "p_poi": 0.3044
+          "pct": 73,
+          "p_poi": 0.2977
         },
         "mai/26": {
           "zona": "endemica",
           "pct": 65,
-          "p_poi": 0.3864
+          "p_poi": 0.3791
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.43
+          "pct": 60,
+          "p_poi": 0.4225
         },
         "jul/26": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.3444
+          "p_poi": 0.3374
         },
         "ago/26": {
           "zona": "endemica",
-          "pct": 31,
-          "p_poi": 0.7333
+          "pct": 33,
+          "p_poi": 0.727
         },
         "set/26": {
           "zona": "endemica",
           "pct": 56,
-          "p_poi": 0.4746
+          "p_poi": 0.467
         },
         "out/26": {
           "zona": "abaixo",
-          "pct": 9,
-          "p_poi": 0.8623
+          "pct": 11,
+          "p_poi": 0.8582
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 35,
+          "p_poi": 0.6872
         }
       }
     },
     "svd": {
-      "p10": 68.55,
-      "p25": 73.7,
-      "p50": 78.67,
-      "p75": 85.9,
-      "p90": 90.32,
-      "mk_tau": 0.046,
-      "mk_p": 0.6216,
+      "p10": 68.75,
+      "p25": 73.83,
+      "p50": 78.85,
+      "p75": 85.84,
+      "p90": 90.31,
+      "mk_tau": 0.069,
+      "mk_p": 0.458,
       "mk_dir": 1,
-      "sen": 0.044,
+      "sen": 0.06,
       "meses": {
         "abr/22": {
           "zona": "endemica",
           "pct": 65,
-          "p_poi": 0.3477
+          "p_poi": 0.3478
         },
         "mai/22": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.6109
+          "pct": 40,
+          "p_poi": 0.611
         },
         "jun/22": {
           "zona": "alerta",
@@ -2838,28 +2873,28 @@
         },
         "ago/22": {
           "zona": "epidemica",
-          "pct": 94,
+          "pct": 95,
           "p_poi": 0.1031
         },
         "set/22": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.1237
+          "p_poi": 0.1238
         },
         "out/22": {
           "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.1237
+          "p_poi": 0.1238
         },
         "nov/22": {
           "zona": "endemica",
           "pct": 56,
-          "p_poi": 0.4772
+          "p_poi": 0.4774
         },
         "dez/22": {
           "zona": "baixa",
           "pct": 15,
-          "p_poi": 0.8346
+          "p_poi": 0.8347
         },
         "jan/23": {
           "zona": "baixa",
@@ -2869,37 +2904,37 @@
         "fev/23": {
           "zona": "endemica",
           "pct": 44,
-          "p_poi": 0.5668
+          "p_poi": 0.5669
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 46,
-          "p_poi": 0.5668
+          "pct": 45,
+          "p_poi": 0.5669
         },
         "abr/23": {
           "zona": "abaixo",
-          "pct": 6,
+          "pct": 5,
           "p_poi": 0.9644
         },
         "mai/23": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0454
+          "p_poi": 0.0455
         },
         "jun/23": {
           "zona": "endemica",
           "pct": 31,
-          "p_poi": 0.695
+          "p_poi": 0.6951
         },
         "jul/23": {
           "zona": "endemica",
           "pct": 35,
-          "p_poi": 0.6538
+          "p_poi": 0.6539
         },
         "ago/23": {
           "zona": "endemica",
           "pct": 67,
-          "p_poi": 0.3477
+          "p_poi": 0.3478
         },
         "set/23": {
           "zona": "abaixo",
@@ -2908,33 +2943,33 @@
         },
         "out/23": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.5221
+          "pct": 51,
+          "p_poi": 0.5222
         },
         "nov/23": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.734
+          "pct": 29,
+          "p_poi": 0.7341
         },
         "dez/23": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.3895
+          "pct": 62,
+          "p_poi": 0.3897
         },
         "jan/24": {
           "zona": "baixa",
-          "pct": 19,
+          "pct": 18,
           "p_poi": 0.8041
         },
         "fev/24": {
           "zona": "endemica",
-          "pct": 72,
-          "p_poi": 0.2702
+          "pct": 73,
+          "p_poi": 0.2703
         },
         "mar/24": {
           "zona": "alerta",
           "pct": 76,
-          "p_poi": 0.2351
+          "p_poi": 0.2352
         },
         "abr/24": {
           "zona": "alerta",
@@ -2943,23 +2978,23 @@
         },
         "mai/24": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5221
+          "pct": 53,
+          "p_poi": 0.5222
         },
         "jun/24": {
           "zona": "alerta",
-          "pct": 83,
-          "p_poi": 0.2029
+          "pct": 84,
+          "p_poi": 0.203
         },
         "jul/24": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.2351
+          "p_poi": 0.2352
         },
         "ago/24": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.5668
+          "pct": 42,
+          "p_poi": 0.5669
         },
         "set/24": {
           "zona": "abaixo",
@@ -2979,47 +3014,47 @@
         "dez/24": {
           "zona": "endemica",
           "pct": 33,
-          "p_poi": 0.695
+          "p_poi": 0.6951
         },
         "jan/25": {
           "zona": "baixa",
           "pct": 24,
-          "p_poi": 0.7704
+          "p_poi": 0.7705
         },
         "fev/25": {
           "zona": "baixa",
-          "pct": 17,
-          "p_poi": 0.8346
+          "pct": 16,
+          "p_poi": 0.8347
         },
         "mar/25": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.2702
+          "pct": 71,
+          "p_poi": 0.2703
         },
         "abr/25": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.4329
+          "pct": 60,
+          "p_poi": 0.433
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 63,
-          "p_poi": 0.3895
+          "pct": 64,
+          "p_poi": 0.3897
         },
         "jun/25": {
           "zona": "endemica",
           "pct": 69,
-          "p_poi": 0.2702
+          "p_poi": 0.2703
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.5668
+          "pct": 49,
+          "p_poi": 0.5669
         },
         "ago/25": {
           "zona": "baixa",
-          "pct": 26,
-          "p_poi": 0.734
+          "pct": 25,
+          "p_poi": 0.7341
         },
         "set/25": {
           "zona": "abaixo",
@@ -3033,8 +3068,8 @@
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 74,
-          "p_poi": 0.2351
+          "pct": 75,
+          "p_poi": 0.2352
         },
         "dez/25": {
           "zona": "baixa",
@@ -3043,28 +3078,28 @@
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.5668
+          "pct": 47,
+          "p_poi": 0.5669
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.6109
+          "pct": 38,
+          "p_poi": 0.611
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.4329
+          "pct": 58,
+          "p_poi": 0.433
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 28,
-          "p_poi": 0.734
+          "pct": 27,
+          "p_poi": 0.7341
         },
         "mai/26": {
           "zona": "endemica",
-          "pct": 37,
-          "p_poi": 0.6538
+          "pct": 36,
+          "p_poi": 0.6539
         },
         "jun/26": {
           "zona": "epidemica",
@@ -3079,95 +3114,100 @@
         "ago/26": {
           "zona": "alerta",
           "pct": 78,
-          "p_poi": 0.2351
+          "p_poi": 0.2352
         },
         "set/26": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.2351
+          "pct": 82,
+          "p_poi": 0.2352
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 54,
-          "p_poi": 0.5221
+          "pct": 55,
+          "p_poi": 0.5222
+        },
+        "nov/26": {
+          "zona": "alerta",
+          "pct": 84,
+          "p_poi": 0.203
         }
       }
     }
   },
   "utiNeo": {
     "ref_inicio": "jan/25",
-    "ref_fim": "set/26",
-    "n_ref": 21,
+    "ref_fim": "out/26",
+    "n_ref": 22,
     "ipcs": {
-      "p10": 0,
-      "p25": 10.31,
-      "p50": 17.7,
-      "p75": 24.39,
-      "p90": 37.5,
-      "mk_tau": 0.009,
-      "mk_p": 0.9775,
+      "p10": 0.98,
+      "p25": 10.39,
+      "p50": 18.02,
+      "p75": 26.65,
+      "p90": 37.26,
+      "mk_tau": 0.087,
+      "mk_p": 0.5787,
       "mk_dir": 1,
-      "sen": 0,
+      "sen": 0.247,
       "meses": {
         "jan/25": {
           "zona": "endemica",
-          "pct": 38,
-          "p_poi": 0.9532
+          "pct": 36,
+          "p_poi": 0.9601
         },
         "fev/25": {
           "zona": "baixa",
-          "pct": 19,
-          "p_poi": 0.9937
+          "pct": 18,
+          "p_poi": 0.9949
         },
         "mar/25": {
           "zona": "endemica",
-          "pct": 33,
-          "p_poi": 0.9866
+          "pct": 32,
+          "p_poi": 0.9889
         },
         "abr/25": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.0011
+          "p_poi": 0.0014
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 67,
-          "p_poi": 0.4933
+          "pct": 64,
+          "p_poi": 0.5251
         },
         "jun/25": {
-          "zona": "alerta",
-          "pct": 76,
-          "p_poi": 0.1862
+          "zona": "endemica",
+          "pct": 73,
+          "p_poi": 0.2091
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.7516
+          "pct": 45,
+          "p_poi": 0.7756
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.6712
+          "pct": 50,
+          "p_poi": 0.699
         },
         "set/25": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.0061
+          "pct": 82,
+          "p_poi": 0.0078
         },
         "out/25": {
           "zona": "baixa",
-          "pct": 24,
-          "p_poi": 0.9937
+          "pct": 23,
+          "p_poi": 0.9949
         },
         "nov/25": {
           "zona": "epidemica",
-          "pct": 90,
-          "p_poi": 0.0001
+          "pct": 91,
+          "p_poi": 0.0002
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.6712
+          "pct": 55,
+          "p_poi": 0.699
         },
         "jan/26": {
           "zona": "epidemica",
@@ -3176,33 +3216,33 @@
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 62,
-          "p_poi": 0.5836
+          "pct": 59,
+          "p_poi": 0.6142
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 71,
-          "p_poi": 0.4048
+          "pct": 68,
+          "p_poi": 0.4363
         },
         "abr/26": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
           "p_poi": 1
         },
         "mai/26": {
-          "zona": "endemica",
-          "pct": 29,
-          "p_poi": 0.9937
+          "zona": "baixa",
+          "pct": 27,
+          "p_poi": 0.9949
         },
         "jun/26": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
           "p_poi": 1
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.8214
+          "pct": 41,
+          "p_poi": 0.8408
         },
         "ago/26": {
           "zona": "epidemica",
@@ -3210,265 +3250,280 @@
           "p_poi": 0
         },
         "set/26": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
           "p_poi": 1
         },
         "out/26": {
           "zona": "alerta",
-          "pct": 76,
-          "p_poi": 0.0648
+          "pct": 77,
+          "p_poi": 0.0761
+        },
+        "nov/26": {
+          "zona": "epidemica",
+          "pct": 95,
+          "p_poi": 0
         }
       }
     }
   },
   "hd": {
     "ref_inicio": "jan/25",
-    "ref_fim": "set/26",
-    "n_ref": 21,
+    "ref_fim": "out/26",
+    "n_ref": 22,
     "ilav": {
-      "p10": 0,
-      "p25": 0.43,
-      "p50": 1.25,
-      "p75": 1.69,
-      "p90": 2.58,
-      "mk_tau": -0.066,
-      "mk_p": 0.6922,
+      "p10": 0.04,
+      "p25": 0.53,
+      "p50": 1.06,
+      "p75": 1.59,
+      "p90": 2.53,
+      "mk_tau": -0.06,
+      "mk_p": 0.7109,
       "mk_dir": -1,
       "sen": -0.005,
       "meses": {
         "jan/25": {
           "zona": "alerta",
-          "pct": 76,
-          "p_poi": 0.3466
+          "pct": 77,
+          "p_poi": 0.3408
         },
         "fev/25": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.7065
+          "pct": 45,
+          "p_poi": 0.7017
         },
         "mar/25": {
           "zona": "endemica",
-          "pct": 67,
-          "p_poi": 0.7065
+          "pct": 68,
+          "p_poi": 0.7017
         },
         "abr/25": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.3466
+          "p_poi": 0.3408
         },
         "mai/25": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.036
+          "p_poi": 0.0346
         },
         "jun/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.7065
+          "pct": 59,
+          "p_poi": 0.7017
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 38,
-          "p_poi": 0.7065
+          "pct": 36,
+          "p_poi": 0.7017
         },
         "ago/25": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
-          "p_poi": 0.7065
+          "p_poi": 0.7017
         },
         "set/25": {
           "zona": "baixa",
-          "pct": 19,
-          "p_poi": 0.7065
+          "pct": 18,
+          "p_poi": 0.7017
         },
         "out/25": {
           "zona": "baixa",
-          "pct": 24,
-          "p_poi": 0.7065
+          "pct": 23,
+          "p_poi": 0.7017
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.7065
+          "pct": 59,
+          "p_poi": 0.7017
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 38,
-          "p_poi": 0.7065
+          "pct": 36,
+          "p_poi": 0.7017
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 62,
-          "p_poi": 0.7065
+          "pct": 64,
+          "p_poi": 0.7017
         },
         "fev/26": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.3466
+          "pct": 82,
+          "p_poi": 0.3408
         },
         "mar/26": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
-          "p_poi": 0.7065
+          "p_poi": 0.7017
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.7065
+          "pct": 45,
+          "p_poi": 0.7017
         },
         "mai/26": {
           "zona": "epidemica",
           "pct": 95,
-          "p_poi": 0.1261
+          "p_poi": 0.1226
         },
         "jun/26": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
-          "p_poi": 0.7065
+          "p_poi": 0.7017
         },
         "jul/26": {
           "zona": "epidemica",
-          "pct": 90,
-          "p_poi": 0.1261
+          "pct": 91,
+          "p_poi": 0.1226
         },
         "ago/26": {
-          "zona": "endemica",
-          "pct": 29,
-          "p_poi": 0.7065
+          "zona": "baixa",
+          "pct": 27,
+          "p_poi": 0.7017
         },
         "set/26": {
           "zona": "endemica",
-          "pct": 71,
-          "p_poi": 0.7065
+          "pct": 73,
+          "p_poi": 0.7017
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.7065
+          "pct": 50,
+          "p_poi": 0.7017
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 50,
+          "p_poi": 0.7017
         }
       }
     },
     "bact": {
-      "p10": 1.24,
-      "p25": 2.17,
+      "p10": 1.29,
+      "p25": 2.26,
       "p50": 3.33,
-      "p75": 3.75,
-      "p90": 4.55,
-      "mk_tau": -0.043,
-      "mk_p": 0.7996,
+      "p75": 3.87,
+      "p90": 4.51,
+      "mk_tau": -0.063,
+      "mk_p": 0.6919,
       "mk_dir": -1,
-      "sen": -0.021,
+      "sen": -0.025,
       "meses": {
         "jan/25": {
           "zona": "epidemica",
           "pct": 95,
-          "p_poi": 0.186
+          "p_poi": 0.193
         },
         "fev/25": {
           "zona": "endemica",
-          "pct": 38,
-          "p_poi": 0.5785
+          "pct": 36,
+          "p_poi": 0.5876
         },
         "mar/25": {
           "zona": "baixa",
-          "pct": 24,
-          "p_poi": 0.802
+          "pct": 23,
+          "p_poi": 0.808
         },
         "abr/25": {
           "zona": "alerta",
-          "pct": 81,
-          "p_poi": 0.3545
+          "pct": 82,
+          "p_poi": 0.3637
         },
         "mai/25": {
-          "zona": "baixa",
+          "zona": "abaixo",
           "pct": 14,
-          "p_poi": 0.9506
+          "p_poi": 0.9526
         },
         "jun/25": {
-          "zona": "alerta",
-          "pct": 76,
-          "p_poi": 0.3545
+          "zona": "endemica",
+          "pct": 73,
+          "p_poi": 0.3637
         },
         "jul/25": {
           "zona": "epidemica",
-          "pct": 90,
-          "p_poi": 0.186
+          "pct": 91,
+          "p_poi": 0.193
         },
         "ago/25": {
           "zona": "abaixo",
           "pct": 5,
-          "p_poi": 0.9506
+          "p_poi": 0.9526
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.5785
+          "pct": 41,
+          "p_poi": 0.5876
         },
         "out/25": {
           "zona": "alerta",
           "pct": 86,
-          "p_poi": 0.3545
+          "p_poi": 0.3637
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.5785
+          "pct": 55,
+          "p_poi": 0.5876
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.5785
+          "pct": 55,
+          "p_poi": 0.5876
         },
         "jan/26": {
           "zona": "endemica",
-          "pct": 62,
-          "p_poi": 0.5785
+          "pct": 59,
+          "p_poi": 0.5876
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 33,
-          "p_poi": 0.5785
+          "pct": 32,
+          "p_poi": 0.5876
         },
         "mar/26": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.186
+          "p_poi": 0.193
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.5785
+          "pct": 45,
+          "p_poi": 0.5876
         },
         "mai/26": {
           "zona": "baixa",
-          "pct": 19,
-          "p_poi": 0.802
+          "pct": 18,
+          "p_poi": 0.808
         },
         "jun/26": {
           "zona": "abaixo",
-          "pct": 10,
-          "p_poi": 0.9506
+          "pct": 9,
+          "p_poi": 0.9526
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 67,
-          "p_poi": 0.5785
+          "pct": 64,
+          "p_poi": 0.5876
         },
         "ago/26": {
           "zona": "endemica",
-          "pct": 71,
-          "p_poi": 0.5785
+          "pct": 68,
+          "p_poi": 0.5876
         },
         "set/26": {
-          "zona": "endemica",
-          "pct": 29,
-          "p_poi": 0.802
+          "zona": "baixa",
+          "pct": 27,
+          "p_poi": 0.808
         },
         "out/26": {
           "zona": "alerta",
-          "pct": 76,
-          "p_poi": 0.3545
+          "pct": 77,
+          "p_poi": 0.3637
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 36,
+          "p_poi": 0.5876
         }
       }
     },
@@ -3476,573 +3531,583 @@
       "p10": 0,
       "p25": 0,
       "p50": 1.75,
-      "p75": 3.11,
+      "p75": 3.03,
       "p90": 4.58,
-      "mk_tau": -0.097,
-      "mk_p": 0.3754,
+      "mk_tau": -0.077,
+      "mk_p": 0.4775,
       "mk_dir": -1,
       "sen": 0,
       "meses": {
         "jan/23": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.8464
+          "pct": 40,
+          "p_poi": 0.8399
         },
         "fev/23": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.2891
+          "pct": 69,
+          "p_poi": 0.2779
         },
         "mar/23": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.1208
+          "p_poi": 0.1139
         },
         "abr/23": {
           "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.042
+          "p_poi": 0.0387
         },
         "mai/23": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.8464
+          "pct": 47,
+          "p_poi": 0.8399
         },
         "jun/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.8464
+          "pct": 47,
+          "p_poi": 0.8399
         },
         "ago/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "set/23": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.2891
+          "p_poi": 0.2779
         },
         "out/23": {
-          "zona": "endemica",
-          "pct": 75,
-          "p_poi": 0.2891
+          "zona": "alerta",
+          "pct": 76,
+          "p_poi": 0.2779
         },
         "nov/23": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.042
+          "p_poi": 0.0387
         },
         "dez/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "jan/24": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.5586
+          "pct": 60,
+          "p_poi": 0.5466
         },
         "fev/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "mar/24": {
           "zona": "alerta",
-          "pct": 86,
-          "p_poi": 0.1208
+          "pct": 87,
+          "p_poi": 0.1139
         },
         "abr/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "mai/24": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0124
+          "p_poi": 0.0112
         },
         "jun/24": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.5586
+          "pct": 62,
+          "p_poi": 0.5466
         },
         "jul/24": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.5586
+          "pct": 53,
+          "p_poi": 0.5466
         },
         "ago/24": {
-          "zona": "endemica",
-          "pct": 75,
-          "p_poi": 0.2891
+          "zona": "alerta",
+          "pct": 76,
+          "p_poi": 0.2779
         },
         "set/24": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.2891
+          "pct": 71,
+          "p_poi": 0.2779
         },
         "out/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "nov/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "dez/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "jan/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.5586
+          "pct": 58,
+          "p_poi": 0.5466
         },
         "fev/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.5586
+          "pct": 58,
+          "p_poi": 0.5466
         },
         "mar/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "abr/25": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.042
+          "p_poi": 0.0387
         },
         "mai/25": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0124
+          "p_poi": 0.0112
         },
         "jun/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.8464
+          "pct": 42,
+          "p_poi": 0.8399
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.5586
+          "pct": 49,
+          "p_poi": 0.5466
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.5586
+          "pct": 53,
+          "p_poi": 0.5466
         },
         "fev/26": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.0124
+          "p_poi": 0.0112
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 66,
-          "p_poi": 0.5586
+          "pct": 67,
+          "p_poi": 0.5466
         },
         "mai/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
         },
         "jul/26": {
           "zona": "alerta",
           "pct": 82,
-          "p_poi": 0.1208
+          "p_poi": 0.1139
         },
         "ago/26": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.2891
+          "pct": 78,
+          "p_poi": 0.2779
         },
         "set/26": {
           "zona": "endemica",
           "pct": 64,
-          "p_poi": 0.5586
+          "p_poi": 0.5466
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.8464
+          "pct": 38,
+          "p_poi": 0.8399
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 67,
+          "p_poi": 0.2779
         }
       }
     },
     "ilavPerm": {
       "p10": 0,
       "p25": 0,
-      "p50": 0.6,
+      "p50": 0.51,
       "p75": 1.04,
-      "p90": 2.04,
-      "mk_tau": -0.242,
-      "mk_p": 0.026,
+      "p90": 2.02,
+      "mk_tau": -0.263,
+      "mk_p": 0.0149,
       "mk_dir": -1,
-      "sen": -0.01,
+      "sen": -0.012,
       "meses": {
         "jan/23": {
           "zona": "epidemica",
           "pct": 100,
-          "p_poi": 0.046
+          "p_poi": 0.0436
         },
         "fev/23": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.5463
+          "pct": 69,
+          "p_poi": 0.5382
         },
         "mar/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "abr/23": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.046
+          "p_poi": 0.0436
         },
         "mai/23": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.5463
+          "pct": 78,
+          "p_poi": 0.5382
         },
         "jun/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "ago/23": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.1877
+          "p_poi": 0.1814
         },
         "set/23": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.5463
+          "pct": 62,
+          "p_poi": 0.5382
         },
         "out/23": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.5463
+          "pct": 78,
+          "p_poi": 0.5382
         },
         "nov/23": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.5463
+          "pct": 69,
+          "p_poi": 0.5382
         },
         "dez/23": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "jan/24": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.5463
+          "pct": 51,
+          "p_poi": 0.5382
         },
         "fev/24": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.5463
+          "pct": 71,
+          "p_poi": 0.5382
         },
         "mar/24": {
           "zona": "epidemica",
-          "pct": 95,
-          "p_poi": 0.1877
+          "pct": 96,
+          "p_poi": 0.1814
         },
         "abr/24": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.5463
+          "p_poi": 0.5382
         },
         "mai/24": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.1877
+          "p_poi": 0.1814
         },
         "jun/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "jul/24": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.5463
+          "pct": 78,
+          "p_poi": 0.5382
         },
         "ago/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "set/24": {
           "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.1877
+          "p_poi": 0.1814
         },
         "out/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "nov/24": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.5463
+          "pct": 49,
+          "p_poi": 0.5382
         },
         "dez/24": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "jan/25": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.5463
+          "pct": 69,
+          "p_poi": 0.5382
         },
         "fev/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "mar/25": {
           "zona": "alerta",
           "pct": 82,
-          "p_poi": 0.5463
+          "p_poi": 0.5382
         },
         "abr/25": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.5463
+          "pct": 42,
+          "p_poi": 0.5382
         },
         "mai/25": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.1877
+          "p_poi": 0.1814
         },
         "jun/25": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.5463
+          "pct": 47,
+          "p_poi": 0.5382
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.5463
+          "pct": 44,
+          "p_poi": 0.5382
         },
         "ago/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "nov/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.5463
+          "pct": 58,
+          "p_poi": 0.5382
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 55,
-          "p_poi": 0.5463
+          "pct": 56,
+          "p_poi": 0.5382
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.5463
+          "pct": 40,
+          "p_poi": 0.5382
         },
         "mai/26": {
           "zona": "alerta",
-          "pct": 86,
-          "p_poi": 0.1877
+          "pct": 87,
+          "p_poi": 0.1814
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.5463
+          "pct": 60,
+          "p_poi": 0.5382
         },
         "ago/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
         },
         "set/26": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.5463
+          "pct": 53,
+          "p_poi": 0.5382
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 36,
-          "p_poi": 0.5463
+          "pct": 38,
+          "p_poi": 0.5382
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 38,
+          "p_poi": 0.5382
         }
       }
     },
     "bactTemp": {
-      "p10": 1.15,
-      "p25": 2.45,
+      "p10": 1.16,
+      "p25": 2.47,
       "p50": 6.67,
       "p75": 9.09,
-      "p90": 10.03,
-      "mk_tau": 0.114,
-      "mk_p": 0.2774,
+      "p90": 10.01,
+      "mk_tau": 0.102,
+      "mk_p": 0.3246,
       "mk_dir": 1,
-      "sen": 0.058,
+      "sen": 0.049,
       "meses": {
         "jan/23": {
           "zona": "baixa",
           "pct": 16,
-          "p_poi": 0.9851
+          "p_poi": 0.9846
         },
         "fev/23": {
           "zona": "abaixo",
           "pct": 7,
-          "p_poi": 0.9979
+          "p_poi": 0.9978
         },
         "mar/23": {
           "zona": "endemica",
           "pct": 27,
-          "p_poi": 0.9851
+          "p_poi": 0.9846
         },
         "abr/23": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.9456
+          "pct": 31,
+          "p_poi": 0.9441
         },
         "mai/23": {
           "zona": "baixa",
-          "pct": 14,
-          "p_poi": 0.9979
+          "pct": 13,
+          "p_poi": 0.9978
         },
         "jun/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.9851
+          "pct": 22,
+          "p_poi": 0.9846
         },
         "jul/23": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.5829
+          "pct": 49,
+          "p_poi": 0.5769
         },
         "ago/23": {
           "zona": "alerta",
           "pct": 84,
-          "p_poi": 0.0969
+          "p_poi": 0.0941
         },
         "set/23": {
           "zona": "abaixo",
           "pct": 11,
-          "p_poi": 0.9979
+          "p_poi": 0.9978
         },
         "out/23": {
           "zona": "baixa",
           "pct": 18,
-          "p_poi": 0.9851
+          "p_poi": 0.9846
         },
         "nov/23": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.9456
+          "pct": 38,
+          "p_poi": 0.9441
         },
         "dez/23": {
           "zona": "endemica",
           "pct": 36,
-          "p_poi": 0.9456
+          "p_poi": 0.9441
         },
         "jan/24": {
           "zona": "endemica",
-          "pct": 41,
-          "p_poi": 0.7384
+          "pct": 42,
+          "p_poi": 0.7335
         },
         "fev/24": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0969
+          "p_poi": 0.0941
         },
         "mar/24": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.4227
+          "pct": 60,
+          "p_poi": 0.4165
         },
         "abr/24": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.4227
+          "pct": 58,
+          "p_poi": 0.4165
         },
         "mai/24": {
           "zona": "alerta",
-          "pct": 86,
-          "p_poi": 0.0969
+          "pct": 87,
+          "p_poi": 0.0941
         },
         "jun/24": {
           "zona": "epidemica",
@@ -4052,215 +4117,220 @@
         "jul/24": {
           "zona": "endemica",
           "pct": 73,
-          "p_poi": 0.172
+          "p_poi": 0.1678
         },
         "ago/24": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.172
+          "p_poi": 0.1678
         },
         "set/24": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.5829
+          "pct": 47,
+          "p_poi": 0.5769
         },
         "out/24": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.172
+          "p_poi": 0.1678
         },
         "nov/24": {
           "zona": "endemica",
-          "pct": 66,
-          "p_poi": 0.2813
+          "pct": 67,
+          "p_poi": 0.2758
         },
         "dez/24": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.172
+          "p_poi": 0.1678
         },
         "jan/25": {
           "zona": "endemica",
           "pct": 64,
-          "p_poi": 0.4227
+          "p_poi": 0.4165
         },
         "fev/25": {
           "zona": "endemica",
           "pct": 64,
-          "p_poi": 0.4227
+          "p_poi": 0.4165
         },
         "mar/25": {
           "zona": "abaixo",
-          "pct": 5,
-          "p_poi": 0.9979
+          "pct": 4,
+          "p_poi": 0.9978
         },
         "abr/25": {
           "zona": "epidemica",
           "pct": 93,
-          "p_poi": 0.0505
+          "p_poi": 0.0488
         },
         "mai/25": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.9456
+          "pct": 29,
+          "p_poi": 0.9441
         },
         "jun/25": {
           "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.0969
+          "p_poi": 0.0941
         },
         "jul/25": {
           "zona": "alerta",
           "pct": 82,
-          "p_poi": 0.172
+          "p_poi": 0.1678
         },
         "ago/25": {
           "zona": "abaixo",
           "pct": 11,
-          "p_poi": 0.9979
+          "p_poi": 0.9978
         },
         "set/25": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.4227
+          "pct": 51,
+          "p_poi": 0.4165
         },
         "out/25": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0047
+          "p_poi": 0.0044
         },
         "nov/25": {
           "zona": "epidemica",
           "pct": 98,
-          "p_poi": 0.0047
+          "p_poi": 0.0044
         },
         "dez/25": {
           "zona": "endemica",
           "pct": 73,
-          "p_poi": 0.172
+          "p_poi": 0.1678
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.2813
+          "pct": 69,
+          "p_poi": 0.2758
         },
         "mar/26": {
           "zona": "endemica",
-          "pct": 52,
-          "p_poi": 0.4227
+          "pct": 53,
+          "p_poi": 0.4165
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 55,
-          "p_poi": 0.4227
+          "pct": 56,
+          "p_poi": 0.4165
         },
         "mai/26": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.9851
+          "pct": 24,
+          "p_poi": 0.9846
         },
         "jun/26": {
           "zona": "abaixo",
-          "pct": 5,
-          "p_poi": 0.9979
+          "pct": 4,
+          "p_poi": 0.9978
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 43,
-          "p_poi": 0.7384
+          "pct": 44,
+          "p_poi": 0.7335
         },
         "ago/26": {
           "zona": "endemica",
-          "pct": 34,
-          "p_poi": 0.9456
+          "pct": 33,
+          "p_poi": 0.9441
         },
         "set/26": {
           "zona": "baixa",
           "pct": 20,
-          "p_poi": 0.9851
+          "p_poi": 0.9846
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.8642
+          "pct": 40,
+          "p_poi": 0.861
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 42,
+          "p_poi": 0.7335
         }
       }
     },
     "bactPerm": {
       "p10": 0,
-      "p25": 0.45,
+      "p25": 0.46,
       "p50": 1.04,
       "p75": 3.03,
-      "p90": 6.1,
-      "mk_tau": 0.126,
-      "mk_p": 0.2336,
+      "p90": 5.99,
+      "mk_tau": 0.134,
+      "mk_p": 0.2019,
       "mk_dir": 1,
-      "sen": 0.005,
+      "sen": 0.008,
       "meses": {
         "jan/23": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.8811
+          "pct": 44,
+          "p_poi": 0.8808
         },
         "fev/23": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.8811
+          "pct": 44,
+          "p_poi": 0.8808
         },
         "mar/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "abr/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "mai/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "jun/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "jul/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "ago/23": {
           "zona": "endemica",
-          "pct": 55,
-          "p_poi": 0.8811
+          "pct": 53,
+          "p_poi": 0.8808
         },
         "set/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "out/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "nov/23": {
           "zona": "endemica",
-          "pct": 45,
-          "p_poi": 0.8811
+          "pct": 44,
+          "p_poi": 0.8808
         },
         "dez/23": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "jan/24": {
           "zona": "endemica",
-          "pct": 48,
-          "p_poi": 0.8811
+          "pct": 47,
+          "p_poi": 0.8808
         },
         "fev/24": {
           "zona": "epidemica",
@@ -4275,31 +4345,31 @@
         "abr/24": {
           "zona": "alerta",
           "pct": 82,
-          "p_poi": 0.1669
+          "p_poi": 0.1664
         },
         "mai/24": {
           "zona": "epidemica",
           "pct": 91,
-          "p_poi": 0.0217
+          "p_poi": 0.0216
         },
         "jun/24": {
           "zona": "alerta",
           "pct": 89,
-          "p_poi": 0.0651
+          "p_poi": 0.0648
         },
         "jul/24": {
           "zona": "alerta",
-          "pct": 86,
-          "p_poi": 0.0651
+          "pct": 87,
+          "p_poi": 0.0648
         },
         "ago/24": {
           "zona": "alerta",
-          "pct": 86,
-          "p_poi": 0.0651
+          "pct": 87,
+          "p_poi": 0.0648
         },
         "set/24": {
           "zona": "epidemica",
-          "pct": 95,
+          "pct": 96,
           "p_poi": 0.0063
         },
         "out/24": {
@@ -4310,117 +4380,122 @@
         "nov/24": {
           "zona": "alerta",
           "pct": 80,
-          "p_poi": 0.1669
+          "p_poi": 0.1664
         },
         "dez/24": {
           "zona": "endemica",
-          "pct": 55,
-          "p_poi": 0.8811
+          "pct": 53,
+          "p_poi": 0.8808
         },
         "jan/25": {
           "zona": "alerta",
-          "pct": 77,
-          "p_poi": 0.3583
+          "pct": 78,
+          "p_poi": 0.3576
         },
         "fev/25": {
           "zona": "endemica",
-          "pct": 30,
-          "p_poi": 0.8811
+          "pct": 29,
+          "p_poi": 0.8808
         },
         "mar/25": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.6278
+          "pct": 69,
+          "p_poi": 0.6272
         },
         "abr/25": {
           "zona": "endemica",
-          "pct": 39,
-          "p_poi": 0.8811
+          "pct": 38,
+          "p_poi": 0.8808
         },
         "mai/25": {
           "zona": "baixa",
-          "pct": 25,
-          "p_poi": 0.8811
+          "pct": 24,
+          "p_poi": 0.8808
         },
         "jun/25": {
           "zona": "endemica",
           "pct": 27,
-          "p_poi": 0.8811
+          "p_poi": 0.8808
         },
         "jul/25": {
           "zona": "endemica",
-          "pct": 66,
-          "p_poi": 0.8811
+          "pct": 64,
+          "p_poi": 0.8808
         },
         "ago/25": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "set/25": {
           "zona": "endemica",
           "pct": 36,
-          "p_poi": 0.8811
+          "p_poi": 0.8808
         },
         "out/25": {
           "zona": "endemica",
-          "pct": 61,
-          "p_poi": 0.8811
+          "pct": 60,
+          "p_poi": 0.8808
         },
         "nov/25": {
           "zona": "baixa",
-          "pct": 23,
-          "p_poi": 0.8811
+          "pct": 22,
+          "p_poi": 0.8808
         },
         "dez/25": {
           "zona": "endemica",
-          "pct": 57,
-          "p_poi": 0.8811
+          "pct": 56,
+          "p_poi": 0.8808
         },
         "fev/26": {
           "zona": "endemica",
-          "pct": 32,
-          "p_poi": 0.8811
+          "pct": 31,
+          "p_poi": 0.8808
         },
         "mar/26": {
-          "zona": "endemica",
-          "pct": 75,
-          "p_poi": 0.3583
+          "zona": "alerta",
+          "pct": 76,
+          "p_poi": 0.3576
         },
         "abr/26": {
           "zona": "endemica",
-          "pct": 59,
-          "p_poi": 0.8811
+          "pct": 58,
+          "p_poi": 0.8808
         },
         "mai/26": {
           "zona": "endemica",
-          "pct": 64,
-          "p_poi": 0.8811
+          "pct": 62,
+          "p_poi": 0.8808
         },
         "jun/26": {
           "zona": "endemica",
-          "pct": 34,
-          "p_poi": 0.8811
+          "pct": 33,
+          "p_poi": 0.8808
         },
         "jul/26": {
           "zona": "endemica",
-          "pct": 68,
-          "p_poi": 0.6278
+          "pct": 67,
+          "p_poi": 0.6272
         },
         "ago/26": {
           "zona": "endemica",
           "pct": 73,
-          "p_poi": 0.6278
+          "p_poi": 0.6272
         },
         "set/26": {
           "zona": "endemica",
-          "pct": 50,
-          "p_poi": 0.8811
+          "pct": 49,
+          "p_poi": 0.8808
         },
         "out/26": {
           "zona": "endemica",
-          "pct": 70,
-          "p_poi": 0.6278
+          "pct": 71,
+          "p_poi": 0.6272
+        },
+        "nov/26": {
+          "zona": "endemica",
+          "pct": 64,
+          "p_poi": 0.8808
         }
       }
     }
