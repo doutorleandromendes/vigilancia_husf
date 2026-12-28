@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """
 HUSF — Vigilância Respiratória — Script de atualização automática
-Fonte: Parquet SIVEP-Gripe 2026 (dados abertos MS, atualizado semanalmente)
+Fonte: SIVEP-Gripe (dados abertos MS), arquivos INFLUDaa-DD-MM-AAAA no S3 do DATASUS
+
+Cada execução grava sivep_status.json, lido pela faixa "Atividades programadas"
+do SURA. É ele que separa "a fonte está atrasada" de "o robô falhou":
+  atualizado     havia arquivo novo e o site foi regenerado
+  sem_novidade   o S3 respondeu, e não há arquivo mais novo que o do site
+  falha          não deu para saber ou processar (motivo em "erro"); o site fica como estava
 
 Arquitetura de três camadas:
   Nacional  → base estatística dos VPNs (maior poder)
@@ -9,12 +15,15 @@ Arquitetura de três camadas:
   Local     → Bragança Paulista (notificações do município)
 """
 
-import os, re, sys
+import json, os, re, sys, time
 import requests
 import pyarrow.parquet as pq
 import pandas as pd
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+
+BRT = timezone(timedelta(hours=-3))
 
 
 # ── Parâmetros clínicos ───────────────────────────────────────────────────────
@@ -42,7 +51,7 @@ PATOGENOS_DISPLAY = [
 ]
 
 COLUNAS = [
-    "SEM_PRI", "CO_MUN_NOT",
+    "SEM_PRI", "DT_SIN_PRI", "CO_MUN_NOT",
     "PCR_SARS2", "POS_PCRFLU", "TP_FLU_PCR",
     "PCR_VSR", "PCR_RINO",
     "PCR_ADENO", "PCR_METAP", "PCR_BOCA",
@@ -54,102 +63,141 @@ COLUNAS = [
 COD_BP = "350760"
 
 # Região Metropolitana de Campinas — municípios notificantes (CO_MUN_NOT)
-# Inclui BP e todos os municípios da macrorregião de saúde de Campinas
+# Códigos conferidos com a tabela do IBGE em 28/12/2026 (19 dos 21 estavam errados)
 CODS_RMC = {
     "350760": "Bragança Paulista",
     "350950": "Campinas",
-    "350430": "Atibaia",
-    "351550": "Holambra",
-    "351630": "Hortolândia",
-    "351880": "Indaiatuba",
-    "352590": "Itatiba",
-    "352800": "Jaguariúna",
-    "354340": "Monte Mor",
-    "354980": "Nova Odessa",
-    "355350": "Paulínia",
-    "355490": "Pedreira",
-    "355720": "Santa Bárbara d'Oeste",
-    "356020": "Santo Antônio de Posse",
-    "356490": "Sumaré",
-    "357080": "Valinhos",
-    "357110": "Vinhedo",
-    "357550": "Americana",
-    "354750": "Morungaba",
-    "354300": "Nazaré Paulista",
-    "353050": "Joanópolis",
+    "350410": "Atibaia",
+    "351905": "Holambra",
+    "351907": "Hortolândia",
+    "352050": "Indaiatuba",
+    "352340": "Itatiba",
+    "352470": "Jaguariúna",
+    "353180": "Monte Mor",
+    "353340": "Nova Odessa",
+    "353650": "Paulínia",
+    "353710": "Pedreira",
+    "354580": "Santa Bárbara d'Oeste",
+    "354800": "Santo Antônio de Posse",
+    "355240": "Sumaré",
+    "355620": "Valinhos",
+    "355670": "Vinhedo",
+    "350160": "Americana",
+    "353200": "Morungaba",
+    "353240": "Nazaré Paulista",
+    "352550": "Joanópolis",
 }
 
 
-# ── Descoberta de URL ─────────────────────────────────────────────────────────
+# ── Semana epidemiológica ─────────────────────────────────────────────────────
+# Domingo a sábado; a semana pertence ao ano em que caem pelo menos 4 dos seus
+# dias (o ano da quarta-feira). Semana é sempre o par (ano, SE), nunca só o
+# número: assim a SE 01/2027 vem depois da SE 52/2026.
 
-def descobrir_url():
-    print("Buscando arquivo SIVEP-Gripe 2026 mais recente...")
-    base = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/2026/"
+def semana_epi(d):
+    qua = d - timedelta(days=(d.weekday() + 1) % 7) + timedelta(days=3)
+    return qua.year, (qua.timetuple().tm_yday - 1) // 7 + 1
 
-    # 1. API CKAN
-    try:
-        r = requests.get(
-            "https://dadosabertos.saude.gov.br/api/3/action/package_show",
-            params={"id": "srag-2019-a-2026"}, timeout=15,
-        )
-        if r.status_code == 200:
-            res = r.json()["result"]["resources"]
-            cands = [
-                (x.get("last_modified", ""), x["url"]) for x in res
-                if "2026" in x.get("name", "") and x.get("url", "").endswith(".parquet")
-            ]
-            if cands:
-                url = sorted(cands, reverse=True)[0][1]
-                print(f"  API CKAN: {url.split('/')[-1]}")
-                return url
-    except Exception as e:
-        print(f"  API CKAN falhou: {e}")
 
-    # 2. Scraping da página
-    try:
-        r = requests.get(
-            "https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026",
-            timeout=15, headers={"User-Agent": "Mozilla/5.0"},
-        )
-        if r.status_code == 200:
-            urls = re.findall(r'https://s3[^"\']+2026/INFLUD26[^"\']+\.parquet', r.text)
-            if urls:
-                url = sorted(urls)[-1]
-                print(f"  Scraping: {url.split('/')[-1]}")
-                return url
-            urls_csv = re.findall(r'https://s3[^"\']+2026/INFLUD26[^"\']+\.csv', r.text)
-            if urls_csv:
-                url = sorted(urls_csv)[-1]
-                print(f"  Scraping CSV: {url.split('/')[-1]}")
-                return url
-    except Exception as e:
-        print(f"  Scraping falhou: {e}")
+def fim_da_semana(ano, se):
+    """Sábado que encerra a SE."""
+    j4 = date(ano, 1, 4)                       # 4/jan está sempre na SE 01
+    dom = j4 - timedelta(days=(j4.weekday() + 1) % 7)
+    return dom + timedelta(days=7 * se - 1)
 
-    # 3. Força-bruta por data
-    hoje = datetime.now()
-    for dias in range(0, 15):
-        d = hoje - timedelta(days=dias)
-        for ext in ["parquet", "csv"]:
-            fname = f"INFLUD26-{d.day:02d}-{d.month:02d}-{d.year}.{ext}"
-            url = base + fname
-            try:
-                resp = requests.head(url, timeout=8)
-                if resp.status_code == 200:
-                    mb = int(resp.headers.get("content-length", 0)) / 1e6
-                    print(f"  Força-bruta: {fname} ({mb:.0f} MB)")
-                    return url
-            except Exception:
-                continue
 
-    print("  ERRO: nenhuma URL encontrada.")
+def ler_datas(col):
+    """DT_SIN_PRI como data, venha como data, AAAA-MM-DD ou DD/MM/AAAA."""
+    if pd.api.types.is_datetime64_any_dtype(col):
+        return pd.to_datetime(col).dt.tz_localize(None).dt.normalize()
+    t = col.astype("string").str.strip().str.slice(0, 10)
+    iso = pd.to_datetime(t, format="%Y-%m-%d", errors="coerce")
+    return iso.fillna(pd.to_datetime(t, format="%d/%m/%Y", errors="coerce"))
+
+
+def por_semana(df, nome):
+    """Acrescenta SEMANA = (ano, SE), calculada da data dos primeiros sintomas."""
+    d = ler_datas(df["DT_SIN_PRI"])
+    if d.isna().mean() > 0.02:
+        raise RuntimeError(f"{nome}: DT_SIN_PRI ilegível em {d.isna().mean():.0%} das linhas (o formato mudou?)")
+    mapa = {x: semana_epi(x.date()) for x in d.dropna().unique()}
+    df = df.assign(SEMANA=d.map(mapa))
+    # conferência com a semana que o próprio MS informa
+    calc = pd.to_numeric(df["SEMANA"].str[1], errors="coerce")
+    ms = pd.to_numeric(df["SEM_PRI"], errors="coerce")
+    ambos = calc.notna() & ms.notna()
+    bate = (calc[ambos] == ms[ambos]).mean() if ambos.any() else 0
+    print(f"  semana calculada × SEM_PRI: {bate:.1%} iguais")
+    if bate < 0.95:
+        raise RuntimeError(f"{nome}: a semana calculada só bate com SEM_PRI em {bate:.0%} das linhas")
+    return df[df["SEMANA"].notna()]
+
+
+# ── Descoberta do arquivo ─────────────────────────────────────────────────────
+# O portal dadosabertos.saude.gov.br não responde ao GitHub; o S3 responde. O
+# nome traz a data, então perguntamos ao S3 dia a dia. Arquivo que não existe
+# dá 403 (o bucket não é listável) ou 404. Qualquer outra resposta não prova
+# nada, e nesse caso a execução falha em vez de dizer "fonte atrasada".
+
+BASE = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG"
+JANELA_DIAS = 60
+
+
+class FonteIndefinida(RuntimeError):
+    pass
+
+
+def existe(url):
+    ult = None
+    for espera in (0, 2, 6):
+        time.sleep(espera)
+        try:
+            st = requests.head(url, timeout=15).status_code
+        except requests.RequestException as e:
+            ult = type(e).__name__
+            continue
+        if st == 200:
+            return True
+        if st in (403, 404):
+            return False
+        ult = f"HTTP {st}"
+    raise FonteIndefinida(f"o S3 do DATASUS não respondeu direito ({ult})")
+
+
+def url_de(ano, dia, ext):
+    return f"{BASE}/{ano}/INFLUD{ano % 100:02d}-{dia:%d-%m-%Y}.{ext}"
+
+
+def mais_recente(ano, hoje, dias=JANELA_DIAS):
+    """(data, url) do arquivo mais novo daquele ano epidemiológico, ou None."""
+    cands = [(hoje - timedelta(days=k), ext) for k in range(dias) for ext in ("parquet", "csv")]
+    with ThreadPoolExecutor(8) as ex:
+        ha = list(ex.map(lambda c: existe(url_de(ano, *c)), cands))
+    for (dia, ext), ok in zip(cands, ha):
+        if ok:
+            return dia, url_de(ano, dia, ext)
     return None
+
+
+def descobrir(hoje, conhecido=None):
+    """[(data, url)], o ano mais novo primeiro. Na virada, o arquivo do ano novo só
+    aparece depois de alguns dias; até lá vale o do ano anterior."""
+    achados = [a for a in (mais_recente(y, hoje) for y in (hoje.year, hoje.year - 1)) if a]
+    if not achados:
+        # Sem nenhum arquivo, só é atraso se o que já usamos ainda está lá: com o
+        # S3 negando tudo, "não existe" e "sem acesso" são a mesma resposta (403).
+        if conhecido and existe(conhecido):
+            return []
+        raise FonteIndefinida(f"nenhum arquivo INFLUD nos últimos {JANELA_DIAS} dias, e o do site também não abre (o MS mudou o endereço?)")
+    return achados
 
 
 # ── Download ──────────────────────────────────────────────────────────────────
 
 def baixar(url):
-    print(f"Baixando {url.split('/')[-1]}...")
-    r = requests.get(url, timeout=180, headers={"User-Agent": "Mozilla/5.0"})
+    nome = url.split("/")[-1]
+    print(f"Baixando {nome}...")
+    r = requests.get(url, timeout=180)
     r.raise_for_status()
     print(f"  {len(r.content)/1e6:.1f} MB")
 
@@ -161,7 +209,7 @@ def baixar(url):
             usecols=COLUNAS, encoding="latin-1", dtype=str, low_memory=False,
         )
     print(f"  {len(df):,} linhas")
-    return df
+    return por_semana(df, nome)
 
 
 # ── Funções epidemiológicas ───────────────────────────────────────────────────
@@ -184,15 +232,20 @@ def contagem_patogenos(d):
 
 
 def ses_estaveis(df):
-    """4 SEs nacionais mais recentes com >= MIN_POSITIVOS positivos."""
-    counts = (
-        df[df["PCR_RESUL"] == "1"]
-        .groupby("SEM_PRI").size()
-        .reset_index(name="n")
-        .query(f"n >= {MIN_POSITIVOS}")
-        .sort_values("SEM_PRI")
-    )
-    return counts["SEM_PRI"].tolist()[-4:]
+    """4 SEs nacionais mais recentes com >= MIN_POSITIVOS positivos: [(ano, se)]."""
+    n = df[df["PCR_RESUL"] == "1"].groupby("SEMANA").size()
+    return sorted(n[n >= MIN_POSITIVOS].index)[-4:]
+
+
+def rotulo_ses(ses):
+    """SE 45–48/2026 · SE 51/2026–02/2027 · SE 44, 46, 47, 48/2026 (com semana pulada)."""
+    fins = [fim_da_semana(*x) for x in ses]
+    if any((b - a).days != 7 for a, b in zip(fins, fins[1:])):
+        if len({a for a, _ in ses}) == 1:
+            return "SE " + ", ".join(f"{x:02d}" for _, x in ses) + f"/{ses[0][0]}"
+        return "SE " + ", ".join(f"{x:02d}/{a}" for a, x in ses)
+    (a0, s0), (a1, s1) = ses[0], ses[-1]
+    return f"SE {s0:02d}–{s1:02d}/{a1}" if a0 == a1 else f"SE {s0:02d}/{a0}–{s1:02d}/{a1}"
 
 
 def calcular_vpn(prev, patogeno):
@@ -202,8 +255,10 @@ def calcular_vpn(prev, patogeno):
     return n / d if d > 0 else 0
 
 
-def camada_stats(df_subset, ses4):
-    """Retorna dict com cumulativo e últimas 4 SEs para qualquer subset."""
+def camada_stats(df_subset, ses4, ano):
+    """Retorna dict com cumulativo do ano epidemiológico e últimas 4 SEs."""
+    sub4 = df_subset[df_subset["SEMANA"].isin(ses4)]
+    df_subset = df_subset[df_subset["SEMANA"].str[0] == ano]
     # Cumulativo
     c_all = contagem_patogenos(df_subset)
     cum = {
@@ -213,7 +268,6 @@ def camada_stats(df_subset, ses4):
         "patogenos":  {k: v for k, v in c_all.items() if v > 0},
     }
     # Últimas 4 SEs
-    sub4 = df_subset[df_subset["SEM_PRI"].isin(ses4)]
     c4   = contagem_patogenos(sub4)
     total4 = sum(c4.values()) or 1
     sem4 = {
@@ -223,7 +277,7 @@ def camada_stats(df_subset, ses4):
         "patogenos":  {k: v for k, v in c4.items() if v > 0},
         "prevalencias": {k: v / total4 for k, v in c4.items()},
     }
-    return {"cumulativo": cum, "ultimas4": sem4}
+    return {"cumulativo": cum, "ultimas4": sem4, "ano": ano}
 
 
 # ── Geração do HTML ───────────────────────────────────────────────────────────
@@ -352,11 +406,11 @@ def painel_escala(stats, label_ses4, escala_id, nome_escala, aviso_txt=None):
   <div class="stat-grid">
     <div class="stat-box">
       <div class="stat-num">{cum['total']}</div>
-      <div class="stat-lbl">Notificações 2026</div>
+      <div class="stat-lbl">Notificações {stats["ano"]}</div>
     </div>
     <div class="stat-box">
       <div class="stat-num">{cum['positivos']}</div>
-      <div class="stat-lbl">Positivos 2026</div>
+      <div class="stat-lbl">Positivos {stats["ano"]}</div>
     </div>
     <div class="stat-box">
       <div class="stat-num">{cum['aguardando']}</div>
@@ -364,7 +418,7 @@ def painel_escala(stats, label_ses4, escala_id, nome_escala, aviso_txt=None):
     </div>
   </div>
   <div style="font-size:.76rem;font-weight:600;color:#495057;margin-bottom:4px">
-    Patógenos identificados (cumulativo 2026):
+    Patógenos identificados (cumulativo {stats["ano"]}):
   </div>
   {badges(cum['patogenos'])}
 
@@ -378,9 +432,10 @@ def painel_escala(stats, label_ses4, escala_id, nome_escala, aviso_txt=None):
 </div>"""
 
 
-def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp):
-    se_label  = f"SE {ses[0]}–{ses[-1]}/2026"
-    ses_label = f"{ses[0]}–{ses[-1]}"
+def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp, dia_arquivo):
+    se_label  = rotulo_ses(ses)
+    ses_label = se_label.removeprefix("SE ")
+    fim       = fim_da_semana(*ses[-1])
 
     cards_vpn = "".join(
         card_vpn(
@@ -402,7 +457,7 @@ def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp):
     painel_reg = painel_escala(
         stats_reg, ses_label, "regional", "Regional",
         aviso_txt=(
-            "Região Metropolitana de Campinas — macrorregião de referência do HUSF. "
+            "Região de Campinas e Bragança Paulista — referência do HUSF. "
             "21 municípios, incluindo Bragança Paulista."
         ),
     )
@@ -436,7 +491,9 @@ def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp):
   <strong>Fonte:</strong> SIVEP-Gripe (dados abertos/MS) &nbsp;·&nbsp;
   <strong>Período:</strong> {se_label} &nbsp;·&nbsp;
   <strong>Positivos nacionais:</strong> {total_nac:,} &nbsp;·&nbsp;
-  <strong>Atualizado:</strong> {timestamp}
+  <strong>Dados:</strong> arquivo do MS de {dia_arquivo:%d/%m/%Y}, casos até {fim:%d/%m/%Y} &nbsp;·&nbsp;
+  <strong>Página gerada:</strong> {timestamp}
+  <span id="verif"></span>
 </div>
 
 <div class="criterio-box">
@@ -503,8 +560,8 @@ def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp):
       <li>Especificidade: 98% (todos os testes)</li>
       <li>Critério de liberação: VPN &ge; 95%</li>
       <li>VPN calculado com dados nacionais (maior poder estatístico)</li>
-      <li>Fonte: SIVEP-Gripe dados abertos — atualizado semanalmente pelo MS</li>
-      <li>Atualização automática via GitHub Actions (a cada 15 dias)</li>
+      <li>Fonte: SIVEP-Gripe dados abertos — publicação semanal pelo MS, com atrasos eventuais</li>
+      <li>Verificação automática via GitHub Actions (segundas e quintas)</li>
     </ul>
   </div>
 </div>
@@ -531,94 +588,106 @@ function tab(id){{
   _tab=id;
 }}
 document.getElementById("panel-local").classList.add("ativo");
+fetch("sivep_status.json",{{cache:"no-store"}}).then(function(r){{return r.json();}}).then(function(s){{
+  if(s.resultado==="falha"||!s.verificado_em)return;
+  var d=new Date(s.verificado_em).toLocaleDateString("pt-BR",{{timeZone:"America/Sao_Paulo"}});
+  document.getElementById("verif").textContent=" · Última verificação: "+d+(s.resultado==="sem_novidade"?" (o MS não publicou arquivo mais novo)":"");
+}}).catch(function(){{}});
 </script>
 </body>
 </html>"""
 
 
-# ── Estado atual do site ──────────────────────────────────────────────────────
+# ── Status (lido pelo SURA) ───────────────────────────────────────────────────
 
-def se_site():
-    if not os.path.exists("index.html"):
-        return "00"
+STATUS = "sivep_status.json"
+
+
+def ler_status():
     try:
-        with open("index.html", encoding="utf-8") as f:
-            html = f.read()
-        m = re.search(r"SE\s+(\d+)[–\-](\d+)/2026", html)
-        return m.group(2) if m else "00"
-    except Exception:
-        return "00"
+        with open(STATUS, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def gravar_status(anterior, resultado, **campos):
+    # falha preserva o que o site mostra: arquivo, SE e data em que foi gerado
+    s = {**anterior, "verificado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+         "resultado": resultado, "erro": None, **campos}
+    with open(STATUS, "w", encoding="utf-8") as f:
+        json.dump(s, f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
-def main():
-    print("=" * 60)
-    print("HUSF — Vigilância Respiratória — Atualização automática")
-    print("=" * 60)
+def atualizar(status, forcar=False):
+    hoje = datetime.now(BRT).date()
+    achados = descobrir(hoje, status.get("url"))
+    for dia, url in achados:
+        print(f"  {url.split('/')[-1]}")
+    novo = max(achados, key=lambda a: a[0], default=None)
 
-    url = descobrir_url()
-    if not url:
-        print("ERRO: impossível prosseguir sem URL.", file=sys.stderr)
-        sys.exit(1)
-
-    df = baixar(url)
-
-    # SEs estáveis para o cálculo nacional
-    ses = ses_estaveis(df)
-    if len(ses) < 2:
-        ses = sorted(df["SEM_PRI"].dropna().unique())[-4:]
-
-    se_nova  = ses[-1]
-    se_atual = se_site()
-
-    print(f"\nSE mais recente:  {se_nova}")
-    print(f"SE no site atual: {se_atual}")
-
-    if se_nova <= se_atual:
-        print("Site já atualizado. Nada a fazer.")
+    # Compara o ARQUIVO, não a SE: arquivo novo com a mesma última semana ainda
+    # traz casos digitados com atraso. Nunca volta para um mais antigo.
+    if not novo or (not forcar and status.get("arquivo_data", "") >= novo[0].isoformat()):
+        print(f"Sem arquivo mais novo que o do site ({status.get('arquivo')}).")
+        gravar_status(status, "sem_novidade")
         return
 
-    print(f"Atualizando SE {se_atual} → SE {se_nova}")
-    print(f"SEs usadas: {ses}")
+    # O ano mais novo basta, salvo no começo do ano, quando as 4 SEs cruzam a virada
+    df, ses = None, []
+    for _, url in achados:
+        parte = baixar(url)
+        df = parte if df is None else pd.concat([df, parte], ignore_index=True)
+        ses = ses_estaveis(df)
+        if len(ses) == 4 and ses[0][0] == ses[-1][0] and (ses[0][1] > 1 or len(achados) == 1):
+            break
+    if len(ses) < 4:
+        raise RuntimeError(f"só {len(ses)} SEs com {MIN_POSITIVOS}+ positivos; preciso de 4 para o VPN")
+    ano = ses[-1][0]
+    print(f"SEs usadas: {rotulo_ses(ses)}")
 
     # ── Camada nacional (base dos VPNs)
-    conts_nac, total_nac = None, None
-    c_nac  = contagem_patogenos(df[df["SEM_PRI"].isin(ses)])
+    c_nac     = contagem_patogenos(df[df["SEMANA"].isin(ses)])
     total_nac = sum(c_nac.values()) or 1
     prev_nac  = {k: v / total_nac for k, v in c_nac.items()}
     vpns      = {p: calcular_vpn(prev_nac[p], p) for p in prev_nac}
-    stats_nac = camada_stats(df, ses)
+    stats_nac = camada_stats(df, ses, ano)
 
     print(f"\nNacional — {total_nac:,} positivos nas 4 SEs")
     for p, n in PATOGENOS_DISPLAY:
-        if p in vpns:
-            st = ("LIBERAR" if vpns[p] >= LIMIAR_LIBERAR
-                  else "CAUTELA" if vpns[p] >= LIMIAR_CAUTELA else "RTPCR")
-            print(f"  [{st}] {n}: {vpns[p]:.0%} VPN (prev {prev_nac[p]:.1%})")
+        st = ("LIBERAR" if vpns[p] >= LIMIAR_LIBERAR
+              else "CAUTELA" if vpns[p] >= LIMIAR_CAUTELA else "RTPCR")
+        print(f"  [{st}] {n}: {vpns[p]:.0%} VPN (prev {prev_nac[p]:.1%})")
 
-    # ── Camada regional (RMC)
-    df_reg  = df[df["CO_MUN_NOT"].isin(CODS_RMC.keys())].copy()
-    stats_reg = camada_stats(df_reg, ses)
-    reg4_pos = stats_reg["ultimas4"]["positivos"]
-    print(f"\nRegional (RMC) — {stats_reg['cumulativo']['positivos']:,} positivos cumulativos, "
-          f"{reg4_pos} nas 4 SEs")
+    # ── Camadas regional e local (Bragança Paulista)
+    mun       = df["CO_MUN_NOT"].astype("string").str.slice(0, 6)
+    stats_reg = camada_stats(df[mun.isin(list(CODS_RMC))], ses, ano)
+    stats_loc = camada_stats(df[mun == COD_BP], ses, ano)
+    for nome, st in (("Regional", stats_reg), ("Local (BP)", stats_loc)):
+        print(f"{nome} — {st['cumulativo']['positivos']:,} positivos em {ano}, {st['ultimas4']['positivos']} nas 4 SEs")
 
-    # ── Camada local (Bragança Paulista)
-    df_loc  = df[df["CO_MUN_NOT"] == COD_BP].copy()
-    stats_loc = camada_stats(df_loc, ses)
-    print(f"Local (BP) — {stats_loc['cumulativo']['positivos']} positivos cumulativos, "
-          f"{stats_loc['ultimas4']['positivos']} nas 4 SEs")
-
-    # ── Gerar HTML
-    timestamp = datetime.now().strftime("%d/%m/%Y %H:%M")
-    html = gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp)
-
+    timestamp = datetime.now(BRT).strftime("%d/%m/%Y %H:%M")
+    html = gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp, novo[0])
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
-
+    gravar_status(status, "atualizado", arquivo=novo[1].split("/")[-1], arquivo_data=novo[0].isoformat(), url=novo[1],
+                  semanas=rotulo_ses(ses), dados_ate=fim_da_semana(*ses[-1]).isoformat(),
+                  gerado_em=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     print(f"\nindex.html gerado: {len(html):,} bytes")
-    print("Pronto para commit e push.")
+
+
+def main():
+    print("HUSF — Vigilância Respiratória — SIVEP-Gripe")
+    status = ler_status()
+    try:
+        atualizar(status, forcar="--forcar" in sys.argv)
+    except Exception as e:
+        print(f"ERRO: {e}", file=sys.stderr)
+        gravar_status(status, "falha", erro=f"{e}"[:300] or type(e).__name__)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
