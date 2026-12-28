@@ -1,5 +1,11 @@
 {
- "verificado_em": "2026-12-28T21:27:54+00:00",
- "resultado": "falha",
- "erro": "INFLUD26-07-12-2026.parquet: a semana calculada só bate com SEM_PRI em 0% das linhas"
+ "verificado_em": "2026-12-28T21:35:34+00:00",
+ "resultado": "atualizado",
+ "erro": null,
+ "arquivo": "INFLUD26-07-12-2026.parquet",
+ "arquivo_data": "2026-12-07",
+ "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/2026/INFLUD26-07-12-2026.parquet",
+ "semanas": "SE 44–47/2026",
+ "dados_ate": "2026-11-28",
+ "gerado_em": "2026-12-28T21:35:34+00:00"
 }
