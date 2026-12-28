@@ -2,8 +2,15 @@ name: HUSF Vigilancia Automatica
 
 on:
   schedule:
-    - cron: "0 8 * * 1"
+    # Segundas e quintas, 05:17 BRT (o GitHub costuma atrasar horas). O MS data o
+    # arquivo na segunda, mas às vezes só o publica na quarta.
+    - cron: "17 8 * * 1,4"
   workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Regerar a página mesmo sem arquivo novo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -15,10 +22,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
 
-    - uses: actions/setup-python@v4
+    - uses: actions/setup-python@v5
       with:
         python-version: "3.11"
 
@@ -26,17 +31,18 @@ jobs:
       run: pip install pyarrow pandas requests
 
     - name: Run update
-      run: python3 husf_update.py
+      run: python3 husf_update.py ${{ inputs.forcar && '--forcar' || '' }}
 
+    # Também na falha: o sivep_status.json leva o motivo para o SURA.
+    # Só publica a partir do main; rodar noutro branch é ensaio.
     - name: Commit and push
+      if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add index.html
+        git add -A index.html sivep_status.json
         if ! git diff --staged --quiet; then
-          git commit -m "SE auto-update $(date '+%d/%m/%Y')"
-          git push origin main
-          echo "Atualizado com sucesso"
-        else
-          echo "Sem novidades — site ja esta atualizado"
+          git commit -m "SIVEP: verificação de $(TZ=America/Sao_Paulo date '+%d/%m/%Y')"
+          git pull --rebase origin main
+          git push origin HEAD:main
         fi
