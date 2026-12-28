@@ -32,6 +32,15 @@ def linhas(ano, ate, formato="%Y-%m-%d", por_sem=500, zero=True):
     return pd.DataFrame(out)
 
 
+# como o MS numera de fato: a SE 53/2025 vem "01" e 2026 inteiro vem com +1
+ms = linhas(2026, date(2026, 11, 28)).assign(SEM_PRI=lambda x: (x.SEM_PRI.astype(int) + 1).map("{:02d}".format))
+assert h.ses_estaveis(h.por_semana(ms, "ms"))[-1] == (2026, 47)
+m25 = linhas(2025, date(2026, 1, 3)); m25.loc[m25.SEM_PRI == "53", "SEM_PRI"] = "01"
+assert h.ses_estaveis(pd.concat([h.por_semana(ms[ms.SEM_PRI <= "03"], "a"), h.por_semana(m25, "b")])) == [(2025, 52), (2025, 53), (2026, 1), (2026, 2)]
+try: h.por_semana(ms.assign(DT_SIN_PRI="2026-06-15"), "x"); raise SystemExit("devia falhar")
+except RuntimeError as e: assert "coerente" in str(e)
+
+
 class Fonte:
     """S3 de mentira: {url: DataFrame}; quebrado = nem o que existe responde."""
     def __init__(s, arqs, hoje, quebrado=None): s.arqs, s.hoje, s.quebrado, s.baixou = arqs, hoje, quebrado, []
