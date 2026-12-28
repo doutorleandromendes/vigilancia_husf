@@ -93,6 +93,11 @@ CODS_RMC = {
 # Domingo a sábado; a semana pertence ao ano em que caem pelo menos 4 dos seus
 # dias (o ano da quarta-feira). Semana é sempre o par (ano, SE), nunca só o
 # número: assim a SE 01/2027 vem depois da SE 52/2026.
+#
+# Não usar SEM_PRI: 2025 teve 53 semanas, e o arquivo do MS só numera até 52 (a
+# 53 sai como "01"). Com isso, em 2026 inteiro o SEM_PRI está uma semana adiante
+# do calendário oficial (conferido em 28/12/2026 nas 263.121 linhas: o "48" dele
+# é 22 a 28/11, a SE 47). Serve só para conferir se a data foi lida direito.
 
 def semana_epi(d):
     qua = d - timedelta(days=(d.weekday() + 1) % 7) + timedelta(days=3)
@@ -122,14 +127,13 @@ def por_semana(df, nome):
         raise RuntimeError(f"{nome}: DT_SIN_PRI ilegível em {d.isna().mean():.0%} das linhas (o formato mudou?)")
     mapa = {x: semana_epi(x.date()) for x in d.dropna().unique()}
     df = df.assign(SEMANA=d.map(mapa))
-    # conferência com a semana que o próprio MS informa
+    # conferência com a semana do MS, que pode estar uma adiante ou atrás (ver acima)
     calc = pd.to_numeric(df["SEMANA"].str[1], errors="coerce")
-    ms = pd.to_numeric(df["SEM_PRI"], errors="coerce")
-    ambos = calc.notna() & ms.notna()
-    bate = (calc[ambos] == ms[ambos]).mean() if ambos.any() else 0
-    print(f"  semana calculada × SEM_PRI: {bate:.1%} iguais")
+    dif = (pd.to_numeric(df["SEM_PRI"], errors="coerce") - calc).dropna()
+    bate = ((dif.abs() <= 1) | (dif.abs() >= 51)).mean() if len(dif) else 0
+    print(f"  semana calculada × SEM_PRI: {bate:.1%} coerentes; diferença mais comum {dif.mode().iloc[0] if len(dif) else '?'}")
     if bate < 0.95:
-        raise RuntimeError(f"{nome}: a semana calculada só bate com SEM_PRI em {bate:.0%} das linhas")
+        raise RuntimeError(f"{nome}: a semana calculada só é coerente com SEM_PRI em {bate:.0%} das linhas")
     return df[df["SEMANA"].notna()]
 
 
