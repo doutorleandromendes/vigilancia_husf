@@ -8,6 +8,7 @@ do SURA. É ele que separa "a fonte está atrasada" de "o robô falhou":
   atualizado     havia arquivo novo e o site foi regenerado
   sem_novidade   o S3 respondeu, e não há arquivo mais novo que o do site
   falha          não deu para saber ou processar (motivo em "erro"); o site fica como estava
+Agendado todo dia, mas só procura quando há arquivo a esperar: ver devido().
 
 Arquitetura de três camadas:
   Nacional  → base estatística dos VPNs (maior poder)
@@ -565,7 +566,7 @@ def gerar_html(ses, prev_nac, vpns, stats_nac, stats_reg, stats_loc, timestamp, 
       <li>Critério de liberação: VPN &ge; 95%</li>
       <li>VPN calculado com dados nacionais (maior poder estatístico)</li>
       <li>Fonte: SIVEP-Gripe dados abertos — publicação semanal pelo MS, com atrasos eventuais</li>
-      <li>Verificação automática via GitHub Actions (segundas e quintas)</li>
+      <li>Verificação automática via GitHub Actions (diária, a partir de 7 dias do último arquivo)</li>
     </ul>
   </div>
 </div>
@@ -625,6 +626,14 @@ def gravar_status(anterior, resultado, **campos):
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
+
+def devido(status, hoje):
+    """O MS data um arquivo por semana. Com um de menos de 7 dias no site não há o
+    que procurar; a partir daí, procura todo dia até sair o próximo. Idem após falha."""
+    if status.get("resultado") == "falha" or not status.get("arquivo_data"):
+        return True
+    return (hoje - date.fromisoformat(status["arquivo_data"])).days >= 7
+
 
 def atualizar(status, forcar=False):
     hoje = datetime.now(BRT).date()
@@ -686,6 +695,10 @@ def atualizar(status, forcar=False):
 def main():
     print("HUSF — Vigilância Respiratória — SIVEP-Gripe")
     status = ler_status()
+    # à mão (Run workflow) sempre verifica
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not devido(status, datetime.now(BRT).date()):
+        print(f"{status['arquivo']} tem menos de 7 dias; nada a procurar hoje.")
+        return
     try:
         atualizar(status, forcar="--forcar" in sys.argv)
     except Exception as e:

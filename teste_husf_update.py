@@ -98,6 +98,15 @@ assert s["semanas"] == "SE 51/2026–02/2027" and len(f.baixou) == 2 and "Notifi
 # fevereiro: 4 SEs dentro de 2027, basta um arquivo
 j = date(2027, 2, 15); A[U(2027, j)] = linhas(2027, date(2027, 2, 13)); f = Fonte(A, j); c, s, _ = roda(f)
 assert s["semanas"] == "SE 03–06/2027" and len(f.baixou) == 1, (s, f.baixou)
+# agenda diária: espera 7 dias do arquivo, depois procura todo dia; à mão, sempre
+os.environ["GITHUB_EVENT_NAME"] = "schedule"
+antes = open(h.STATUS).read()
+roda(Fonte(A, date(2027, 2, 21))); assert open(h.STATUS).read() == antes                  # 6 dias: nem toca no status
+for d in (22, 23, 24): c, s, _ = roda(Fonte(A, date(2027, 2, d))); assert s["resultado"] == "sem_novidade"
+c, s, _ = roda(Fonte(A, date(2027, 2, 24), 503)); assert s["resultado"] == "falha"
+assert h.devido(s, date(2027, 2, 16)) and h.devido({}, date(2027, 2, 16))                 # após falha, já no dia seguinte
+os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"
+open(h.STATUS, "w").write(antes); c, s, _ = roda(Fonte(A, date(2027, 2, 16))); assert s["resultado"] == "sem_novidade"
 # formato mudou: falha com motivo
 A[U(2027, date(2027, 2, 22))] = A[U(2027, j)].assign(DT_SIN_PRI="13.02.27"); c, s, _ = roda(Fonte(A, date(2027, 2, 22)))
 assert c == 1 and "DT_SIN_PRI" in s["erro"], s
