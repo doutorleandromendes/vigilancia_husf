@@ -2,9 +2,9 @@ name: HUSF Vigilancia Automatica
 
 on:
   schedule:
-    # Segundas e quintas, 05:17 BRT (o GitHub costuma atrasar horas). O MS data o
-    # arquivo na segunda, mas às vezes só o publica na quarta.
-    - cron: "17 8 * * 1,4"
+    # Todo dia, 05:17 BRT (o GitHub costuma atrasar horas). O script só procura se o
+    # último arquivo já tem 7 dias, e segue procurando todo dia até sair o próximo.
+    - cron: "17 8 * * *"
   workflow_dispatch:
     inputs:
       forcar:
