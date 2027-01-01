@@ -172,6 +172,10 @@ def build_month(prev_json, label, parsers_out, manual):
     hd = dial.get('hd', {})
     for f in ('ilav','bact','ilavTemp','ilavPerm','ilavFist','bactTemp','bactPerm','bactFist','vanco'):
         app(f'hd.{f}', hd.get(f))
+    # informados pelo setor (hospitalização, cateter >3 meses, soroconversão, óbito), com n e d
+    for f, pt in (dial.get('hd_setor') or {}).items():
+        app(f'hd.{f}', pt['v'])
+        d['hd'][f][-1].update(n=pt['n'], d=pt['d'])
 
     # ── Diarreia ──────────────────────────────────────────────────────────
     dv = diarr.get('diarreia', {})
