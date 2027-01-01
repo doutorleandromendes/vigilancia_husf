@@ -17,7 +17,16 @@ Totais combinando TODOS os acessos (temp+perm+fístula) — único denominador c
   bact = (Nº temp+perm+fist) / (Nº pacientes total) * 100   [casos: cols 22,25,28]
 Células de erro (#DIV/0!) -> None.
 
-Saída -> {hd: {ilav, bact, ilavTemp, ilavPerm, ilavFist, bactTemp, bactPerm, bactFist, vanco}}.
+Indicadores informados pelo setor (Nota Técnica GVIMS/GGTES/DIRE3/ANVISA 04/2024), em %:
+  hosp   = internações / pacientes em HD                       [F / (B+C+D)]
+  cvc3m  = pacientes com cateter não tunelizado > 3 meses / pacientes em HD  [H / (B+C+D)]
+  soro   = soroconversões para hepatite C / pacientes anti-HCV negativos     [J / K]
+  obito  = óbitos / pacientes em HD                            [M / (B+C+D)]
+Saem em `hd_setor` como {v, n, d}, calculados dos números digitados (não do cache das fórmulas).
+Célula do numerador em branco -> indicador ausente (não vira zero).
+
+Saída -> {hd: {ilav, bact, ilavTemp, ilavPerm, ilavFist, bactTemp, bactPerm, bactFist, vanco},
+          hd_setor: {hosp, cvc3m, soro, obito}}.
 """
 
 from ._util import num, r2
@@ -29,6 +38,9 @@ _COLS = {'ilavTemp': 16, 'ilavPerm': 19, 'ilavFist': 21,
 _ILAV_N = (14, 17, 20)   # O, R, U
 _BACT_N = (22, 25, 28)   # W, Z, AC
 _TOTAL_PAC = 4           # E (= B+C+D)
+_PAC = (1, 2, 3)         # B, C, D
+# campo -> (col. numerador, col. denominador | None = total de pacientes)
+SETOR_COLS = {'hosp': (5, None), 'cvc3m': (7, None), 'soro': (9, 10), 'obito': (12, None)}
 
 
 def _rows(provider):
@@ -36,6 +48,20 @@ def _rows(provider):
         if n in provider.tabs():
             return provider.values(n)
     raise ValueError("Aba 'Hemodiálise' não encontrada")
+
+
+def indicadores_setor(row):
+    """{campo: {v, n, d}} da linha do mês; só os que têm numerador digitado e denominador > 0."""
+    def cel(i):
+        return num(row[i], on_error=None) if row and i < len(row) else None
+    pac = sum(cel(i) or 0 for i in _PAC)
+    out = {}
+    for campo, (cn, cd) in SETOR_COLS.items():
+        n, den = cel(cn), (pac if cd is None else cel(cd))
+        if n is None or not den:
+            continue
+        out[campo] = {'v': r2(n / den * 100), 'n': int(n), 'd': int(den)}
+    return out
 
 
 def parse(provider, mes_idx, ano):
@@ -58,4 +84,4 @@ def parse(provider, mes_idx, ano):
         hd['ilav'] = None
         hd['bact'] = None
 
-    return {'fonte': 'cve_dialise', 'mes': None, 'hd': hd}
+    return {'fonte': 'cve_dialise', 'mes': None, 'hd': hd, 'hd_setor': indicadores_setor(row)}
